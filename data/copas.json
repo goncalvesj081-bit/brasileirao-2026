@@ -1,7 +1,6 @@
 {
- "atualizado": "25/11/2026",
+ "atualizado": "28/11/2026",
  "jogos": [
-  "2026-11-28T20:00Z",
   "2026-12-06T19:00Z"
  ],
  "copaDoBrasil": {
@@ -25,12 +24,13 @@
    {
     "a": "Palmeiras",
     "b": "Estudiantes de La Plata",
-    "saldoA": 0,
-    "faltam": [
-     "neutro"
-    ]
+    "saldoA": 1,
+    "faltam": [],
+    "vencedor": "Palmeiras"
    }
-  ]
+  ],
+  "campeao": "Palmeiras",
+  "vice": "Estudiantes de La Plata"
  },
  "sulAmericana": {
   "nome": "Sul-Americana",
