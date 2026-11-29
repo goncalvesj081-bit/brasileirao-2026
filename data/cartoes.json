@@ -1,5 +1,5 @@
 {
- "atualizado": "27/11/2026",
+ "atualizado": "29/11/2026",
  "lista": [
   [
    "Juninho Capixaba",
@@ -13,7 +13,7 @@
    "Bahia",
    11,
    1,
-   "suspenso"
+   "pendurado"
   ],
   [
    "Matheus Pereira",
@@ -62,7 +62,7 @@
    "Botafogo",
    5,
    2,
-   "suspenso"
+   "pendurado"
   ],
   [
    "Neymar",
@@ -188,7 +188,7 @@
    "Botafogo",
    9,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Neto Moura",
@@ -2214,6 +2214,13 @@
    "pendurado"
   ],
   [
+   "Éverton Ribeiro",
+   "Bahia",
+   2,
+   0,
+   "pendurado"
+  ],
+  [
    "Facundo Bernal",
    "Fluminense",
    2,
@@ -2837,6 +2844,13 @@
    ""
   ],
   [
+   "Arthur Chaves",
+   "Botafogo",
+   1,
+   0,
+   ""
+  ],
+  [
    "Bastos",
    "Botafogo",
    1,
@@ -3063,13 +3077,6 @@
   [
    "Emiliano Martínez",
    "Palmeiras",
-   1,
-   0,
-   ""
-  ],
-  [
-   "Éverton Ribeiro",
-   "Bahia",
    1,
    0,
    ""
