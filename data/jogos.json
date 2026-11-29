@@ -8,7 +8,7 @@
    "visitante": "Grêmio",
    "data": "2026-11-29T21:30:00Z",
    "aoVivo": {
-    "gm": 0,
+    "gm": 3,
     "gv": 0,
     "minuto": null
    }
@@ -20,7 +20,7 @@
    "visitante": "Bragantino",
    "data": "2026-11-29T21:30:00Z",
    "aoVivo": {
-    "gm": 0,
+    "gm": 1,
     "gv": 0,
     "minuto": null
    }
@@ -32,7 +32,7 @@
    "visitante": "Athletico-PR",
    "data": "2026-11-29T21:30:00Z",
    "aoVivo": {
-    "gm": 0,
+    "gm": 2,
     "gv": 0,
     "minuto": null
    }
