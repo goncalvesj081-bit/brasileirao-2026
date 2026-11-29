@@ -11,7 +11,7 @@
    [
     "Pedro",
     "Flamengo",
-    20
+    21
    ],
    [
     "Gabriel Barbosa",
@@ -26,11 +26,16 @@
    [
     "Samuel Lino",
     "Flamengo",
-    13
+    14
    ],
    [
     "Jonathan Calleri",
     "São Paulo",
+    12
+   ],
+   [
+    "Carlos Renê",
+    "Vitória",
     12
    ],
    [
@@ -49,11 +54,6 @@
     11
    ],
    [
-    "Carlos Renê",
-    "Vitória",
-    11
-   ],
-   [
     "José Manuel López",
     "Palmeiras",
     10
@@ -66,6 +66,11 @@
    [
     "Mauricio",
     "Palmeiras",
+    10
+   ],
+   [
+    "Neymar",
+    "Santos",
     10
    ],
    [
@@ -89,8 +94,8 @@
     9
    ],
    [
-    "Neymar",
-    "Santos",
+    "Carlos Eduardo",
+    "Mirassol",
     8
    ],
    [
@@ -104,13 +109,13 @@
     8
    ],
    [
-    "Stiven Mendoza",
-    "Athletico-PR",
-    7
+    "Kaio César",
+    "Corinthians",
+    8
    ],
    [
-    "Carlos Eduardo",
-    "Mirassol",
+    "Stiven Mendoza",
+    "Athletico-PR",
     7
    ],
    [
@@ -146,11 +151,6 @@
    [
     "Jefferson Savarino",
     "Fluminense",
-    7
-   ],
-   [
-    "Kaio César",
-    "Corinthians",
     7
    ],
    [
@@ -259,6 +259,11 @@
     5
    ],
    [
+    "Yuri Alberto",
+    "Corinthians",
+    5
+   ],
+   [
     "Alerrandro",
     "Internacional",
     5
@@ -291,6 +296,11 @@
    [
     "Victor Hugo Gomes",
     "Atlético-MG",
+    4
+   ],
+   [
+    "Gabriel Baralhas",
+    "Vitória",
     4
    ],
    [
@@ -364,11 +374,6 @@
     4
    ],
    [
-    "Yuri Alberto",
-    "Corinthians",
-    4
-   ],
-   [
     "André Luiz",
     "Corinthians",
     4
@@ -401,6 +406,11 @@
    [
     "Keny Arroyo",
     "Cruzeiro",
+    4
+   ],
+   [
+    "Edson Carioca",
+    "Mirassol",
     4
    ],
    [
@@ -441,11 +451,6 @@
    [
     "Juninho Capixaba",
     "Bragantino",
-    3
-   ],
-   [
-    "Gabriel Baralhas",
-    "Vitória",
     3
    ],
    [
@@ -526,11 +531,6 @@
    [
     "Mateo Cassierra",
     "Atlético-MG",
-    3
-   ],
-   [
-    "Edson Carioca",
-    "Mirassol",
     3
    ],
    [
@@ -799,6 +799,11 @@
     2
    ],
    [
+    "Josué",
+    "Coritiba",
+    2
+   ],
+   [
     "Tiago Volpi",
     "Bragantino",
     2
@@ -869,6 +874,11 @@
     2
    ],
    [
+    "Willian Arão",
+    "Santos",
+    2
+   ],
+   [
     "Luan Peres",
     "Santos",
     2
@@ -924,6 +934,11 @@
     2
    ],
    [
+    "Matheus Bahia",
+    "Internacional",
+    2
+   ],
+   [
     "Juninho",
     "Internacional",
     2
@@ -946,6 +961,11 @@
    [
     "Henry Mosquera",
     "Bragantino",
+    2
+   ],
+   [
+    "Tinga",
+    "Coritiba",
     2
    ],
    [
@@ -1224,11 +1244,6 @@
     1
    ],
    [
-    "Josué",
-    "Coritiba",
-    1
-   ],
-   [
     "Viery",
     "Grêmio",
     1
@@ -1346,11 +1361,6 @@
    [
     "Nicolás Acevedo",
     "Bahia",
-    1
-   ],
-   [
-    "Willian Arão",
-    "Santos",
     1
    ],
    [
@@ -1499,11 +1509,6 @@
     1
    ],
    [
-    "Matheus Bahia",
-    "Internacional",
-    1
-   ],
-   [
     "Guga",
     "Fluminense",
     1
@@ -1526,11 +1531,6 @@
    [
     "Fabián Balbuena",
     "Grêmio",
-    1
-   ],
-   [
-    "Tinga",
-    "Coritiba",
     1
    ],
    [

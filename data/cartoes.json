@@ -65,6 +65,13 @@
    "pendurado"
   ],
   [
+   "Jorginho",
+   "Flamengo",
+   5,
+   2,
+   "pendurado"
+  ],
+  [
    "Neymar",
    "Santos",
    8,
@@ -74,6 +81,13 @@
   [
    "Rodrigo Garro",
    "Corinthians",
+   11,
+   0,
+   "pendurado"
+  ],
+  [
+   "Thiago Santos",
+   "Coritiba",
    11,
    0,
    "pendurado"
@@ -114,18 +128,18 @@
    ""
   ],
   [
-   "Jorginho",
-   "Flamengo",
-   4,
-   2,
+   "Gustavo Henrique",
+   "Santos",
+   7,
+   1,
    ""
   ],
   [
-   "Thiago Santos",
+   "Bruno Melo",
    "Coritiba",
-   10,
-   0,
-   ""
+   6,
+   1,
+   "suspenso"
   ],
   [
    "Cacá",
@@ -146,14 +160,14 @@
    "Vitória",
    9,
    0,
-   "suspenso"
+   ""
   ],
   [
-   "Gustavo Henrique",
+   "Gonzalo Escobar",
    "Santos",
-   6,
-   1,
-   ""
+   9,
+   0,
+   "suspenso"
   ],
   [
    "Jonathan Jesus",
@@ -233,13 +247,6 @@
    "pendurado"
   ],
   [
-   "Bruno Melo",
-   "Coritiba",
-   5,
-   1,
-   "pendurado"
-  ],
-  [
    "Bruno Zapelli",
    "Athletico-PR",
    5,
@@ -256,13 +263,6 @@
   [
    "Fabrício Bruno",
    "Cruzeiro",
-   8,
-   0,
-   "pendurado"
-  ],
-  [
-   "Gonzalo Escobar",
-   "Santos",
    8,
    0,
    "pendurado"
@@ -580,7 +580,7 @@
    "Flamengo",
    6,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Allan",
@@ -758,6 +758,13 @@
    ""
   ],
   [
+   "Sebastián Gómez",
+   "Coritiba",
+   6,
+   0,
+   "suspenso"
+  ],
+  [
    "Victor Hugo",
    "Botafogo",
    6,
@@ -777,6 +784,13 @@
    3,
    1,
    ""
+  ],
+  [
+   "Zé Vitor",
+   "Vitória",
+   6,
+   0,
+   "suspenso"
   ],
   [
    "Alex Telles",
@@ -872,6 +886,13 @@
   [
    "Gabriel Baralhas",
    "Vitória",
+   5,
+   0,
+   "pendurado"
+  ],
+  [
+   "Gabriel Bontempo",
+   "Santos",
    5,
    0,
    "pendurado"
@@ -1066,15 +1087,15 @@
    "pendurado"
   ],
   [
-   "Samuel Lino",
-   "Flamengo",
+   "Renato Kayzer",
+   "Vitória",
    5,
    0,
    "pendurado"
   ],
   [
-   "Sebastián Gómez",
-   "Coritiba",
+   "Samuel Lino",
+   "Flamengo",
    5,
    0,
    "pendurado"
@@ -1105,13 +1126,6 @@
    "Corinthians",
    2,
    1,
-   "pendurado"
-  ],
-  [
-   "Zé Vitor",
-   "Vitória",
-   5,
-   0,
    "pendurado"
   ],
   [
@@ -1201,13 +1215,6 @@
   [
    "Fabrizio Angileri",
    "Corinthians",
-   4,
-   0,
-   ""
-  ],
-  [
-   "Gabriel Bontempo",
-   "Santos",
    4,
    0,
    ""
@@ -1397,13 +1404,6 @@
   [
    "Pedro Henrique",
    "Bragantino",
-   4,
-   0,
-   ""
-  ],
-  [
-   "Renato Kayzer",
-   "Vitória",
    4,
    0,
    ""
