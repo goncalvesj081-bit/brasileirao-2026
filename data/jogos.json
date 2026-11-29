@@ -2,13 +2,6 @@
  "temporada": 2026,
  "jogos": [
   {
-   "id": "555101",
-   "rodada": 37,
-   "mandante": "Botafogo",
-   "visitante": "Bahia",
-   "data": "2026-11-29T00:00:00Z"
-  },
-  {
    "id": "555104",
    "rodada": 37,
    "mandante": "Coritiba",

@@ -1,6 +1,6 @@
 {
  "artilharia": {
-  "atualizado": "27/11/2026",
+  "atualizado": "29/11/2026",
   "fonte": "football-data.org",
   "lista": [
    [
@@ -254,6 +254,11 @@
     5
    ],
    [
+    "Alex Telles",
+    "Botafogo",
+    5
+   ],
+   [
     "Alerrandro",
     "Internacional",
     5
@@ -341,11 +346,6 @@
    [
     "Erick",
     "Bahia",
-    4
-   ],
-   [
-    "Alex Telles",
-    "Botafogo",
     4
    ],
    [
@@ -551,6 +551,11 @@
    [
     "Vitor Hugo",
     "Atlético-MG",
+    3
+   ],
+   [
+    "Rodrigo Nestor",
+    "Bahia",
     3
    ],
    [
@@ -806,11 +811,6 @@
    [
     "Braian Aguirre",
     "Internacional",
-    2
-   ],
-   [
-    "Rodrigo Nestor",
-    "Bahia",
     2
    ],
    [
@@ -1587,11 +1587,16 @@
     "Ryan Rodrigues",
     "São Paulo",
     1
+   ],
+   [
+    "Michel Araujo",
+    "Bahia",
+    1
    ]
   ]
  },
  "assistencias": {
-  "atualizado": "28/11/2026",
+  "atualizado": "29/11/2026",
   "fonte": "ESPN",
   "lista": [
    [
@@ -1725,13 +1730,13 @@
     4
    ],
    [
-    "Reinaldo",
-    "Mirassol",
+    "Alex Telles",
+    "Botafogo",
     4
    ],
    [
-    "Alex Telles",
-    "Botafogo",
+    "Reinaldo",
+    "Mirassol",
     4
    ],
    [
@@ -1755,13 +1760,13 @@
     4
    ],
    [
-    "Cristian Pavón",
-    "Grêmio",
+    "Jean Lucas",
+    "Bahia",
     4
    ],
    [
-    "Jean Lucas",
-    "Bahia",
+    "Cristian Pavón",
+    "Grêmio",
     4
    ],
    [
@@ -1795,6 +1800,11 @@
     4
    ],
    [
+    "Éverton Ribeiro",
+    "Bahia",
+    4
+   ],
+   [
     "Damián Bobadilla",
     "São Paulo",
     4
@@ -1802,11 +1812,6 @@
    [
     "Lucas Romero",
     "Cruzeiro",
-    4
-   ],
-   [
-    "Éverton Ribeiro",
-    "Bahia",
     4
    ],
    [
