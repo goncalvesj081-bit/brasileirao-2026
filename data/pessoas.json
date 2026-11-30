@@ -1596,17 +1596,17 @@
   ]
  },
  "assistencias": {
-  "atualizado": "29/11/2026",
+  "atualizado": "30/11/2026",
   "fonte": "ESPN",
   "lista": [
    [
-    "Andreas Pereira",
-    "Palmeiras",
-    10
-   ],
-   [
     "Josué Pesqueira",
     "Coritiba",
+    11
+   ],
+   [
+    "Andreas Pereira",
+    "Palmeiras",
     10
    ],
    [
@@ -1645,13 +1645,13 @@
     7
    ],
    [
-    "Keny Arroyo",
-    "Cruzeiro",
+    "João Cruz",
+    "Athletico-PR",
     7
    ],
    [
-    "João Cruz",
-    "Athletico-PR",
+    "Keny Arroyo",
+    "Cruzeiro",
     7
    ],
    [
@@ -1667,7 +1667,7 @@
    [
     "Igor Marques",
     "Mirassol",
-    5
+    6
    ],
    [
     "Alesson",
@@ -1730,13 +1730,13 @@
     4
    ],
    [
-    "Alex Telles",
-    "Botafogo",
+    "Reinaldo",
+    "Mirassol",
     4
    ],
    [
-    "Reinaldo",
-    "Mirassol",
+    "Alex Telles",
+    "Botafogo",
     4
    ],
    [
@@ -1760,13 +1760,13 @@
     4
    ],
    [
-    "Jean Lucas",
-    "Bahia",
+    "Cristian Pavón",
+    "Grêmio",
     4
    ],
    [
-    "Cristian Pavón",
-    "Grêmio",
+    "Jean Lucas",
+    "Bahia",
     4
    ],
    [
@@ -1775,13 +1775,18 @@
     4
    ],
    [
-    "Bruno Henrique",
+    "Jorginho",
     "Flamengo",
     4
    ],
    [
     "Gabriel Barbosa",
     "Santos",
+    4
+   ],
+   [
+    "Bruno Henrique",
+    "Flamengo",
     4
    ],
    [
@@ -1820,6 +1825,11 @@
     4
    ],
    [
+    "Neymar",
+    "Santos",
+    4
+   ],
+   [
     "Hulk",
     "Fluminense",
     4
@@ -1835,18 +1845,8 @@
     4
    ],
    [
-    "Yago Pikachu",
-    "Remo",
-    3
-   ],
-   [
     "Lucas Barbosa",
     "Bragantino",
-    3
-   ],
-   [
-    "Kevin Viveros",
-    "Athletico-PR",
     3
    ]
   ]
