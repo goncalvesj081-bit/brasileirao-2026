@@ -23,6 +23,13 @@
    ""
   ],
   [
+   "Alix Vinicius",
+   "Bragantino",
+   9,
+   1,
+   "suspenso"
+  ],
+  [
    "Álvaro Barreal",
    "Santos",
    9,
@@ -51,17 +58,17 @@
    "pendurado"
   ],
   [
-   "Alix Vinicius",
-   "Bragantino",
-   8,
-   1,
-   "pendurado"
-  ],
-  [
    "Fernando Marçal",
    "Botafogo",
    5,
    2,
+   "pendurado"
+  ],
+  [
+   "Gabriel Mercado",
+   "Internacional",
+   11,
+   0,
    "pendurado"
   ],
   [
@@ -118,13 +125,6 @@
    "Santos",
    7,
    1,
-   ""
-  ],
-  [
-   "Gabriel Mercado",
-   "Internacional",
-   10,
-   0,
    ""
   ],
   [
@@ -268,6 +268,13 @@
    "pendurado"
   ],
   [
+   "Jádson",
+   "Athletico-PR",
+   8,
+   0,
+   "pendurado"
+  ],
+  [
    "José Aldo",
    "Mirassol",
    8,
@@ -324,11 +331,18 @@
    "pendurado"
   ],
   [
+   "Renan Lodi",
+   "Atlético-MG",
+   5,
+   1,
+   "pendurado"
+  ],
+  [
    "Robert",
    "Vasco",
    5,
    1,
-   "suspenso"
+   "pendurado"
   ],
   [
    "Ruan",
@@ -385,6 +399,13 @@
    5,
    1,
    "pendurado"
+  ],
+  [
+   "Alan Franco",
+   "Atlético-MG",
+   7,
+   0,
+   ""
   ],
   [
    "Alexander Barboza",
@@ -499,13 +520,6 @@
    ""
   ],
   [
-   "Jádson",
-   "Athletico-PR",
-   7,
-   0,
-   ""
-  ],
-  [
    "Jean Lucas",
    "Bahia",
    7,
@@ -515,6 +529,13 @@
   [
    "José Welison",
    "Remo",
+   7,
+   0,
+   ""
+  ],
+  [
+   "Lucas Barbosa",
+   "Bragantino",
    7,
    0,
    ""
@@ -541,13 +562,6 @@
    ""
   ],
   [
-   "Renan Lodi",
-   "Atlético-MG",
-   4,
-   1,
-   ""
-  ],
-  [
    "Tomás Pérez",
    "Atlético-MG",
    4,
@@ -565,13 +579,6 @@
    "Zé Ivaldo",
    "Remo",
    7,
-   0,
-   ""
-  ],
-  [
-   "Alan Franco",
-   "Atlético-MG",
-   6,
    0,
    ""
   ],
@@ -604,6 +611,13 @@
    ""
   ],
   [
+   "André Carrillo",
+   "Corinthians",
+   6,
+   0,
+   "suspenso"
+  ],
+  [
    "André Ramalho",
    "Corinthians",
    6,
@@ -616,6 +630,13 @@
    3,
    1,
    ""
+  ],
+  [
+   "Bruno Gomes",
+   "Internacional",
+   6,
+   0,
+   "suspenso"
   ],
   [
    "Bruno Pacheco",
@@ -716,13 +737,6 @@
    ""
   ],
   [
-   "Lucas Barbosa",
-   "Bragantino",
-   6,
-   0,
-   ""
-  ],
-  [
    "Marllon",
    "Remo",
    6,
@@ -748,7 +762,7 @@
    "Vasco",
    6,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Rodrigo Villagra",
@@ -772,11 +786,18 @@
    ""
   ],
   [
+   "Wallace",
+   "Grêmio",
+   3,
+   1,
+   "suspenso"
+  ],
+  [
    "Wallison Luiz",
    "Mirassol",
    3,
    1,
-   "suspenso"
+   ""
   ],
   [
    "William",
@@ -800,13 +821,6 @@
    "pendurado"
   ],
   [
-   "André Carrillo",
-   "Corinthians",
-   5,
-   0,
-   "pendurado"
-  ],
-  [
    "André Silva",
    "São Paulo",
    5,
@@ -823,13 +837,6 @@
   [
    "Breno Bidon",
    "Corinthians",
-   5,
-   0,
-   "pendurado"
-  ],
-  [
-   "Bruno Gomes",
-   "Internacional",
    5,
    0,
    "pendurado"
@@ -968,6 +975,13 @@
    "pendurado"
   ],
   [
+   "Kaio",
+   "Corinthians",
+   5,
+   0,
+   "pendurado"
+  ],
+  [
    "Lucas Esquivel",
    "Athletico-PR",
    2,
@@ -1049,6 +1063,20 @@
    "Corinthians",
    2,
    1,
+   "pendurado"
+  ],
+  [
+   "Mathías Villasanti",
+   "Grêmio",
+   5,
+   0,
+   "pendurado"
+  ],
+  [
+   "Memphis Depay",
+   "Corinthians",
+   5,
+   0,
    "pendurado"
   ],
   [
@@ -1290,13 +1318,6 @@
    ""
   ],
   [
-   "Kaio",
-   "Corinthians",
-   4,
-   0,
-   ""
-  ],
-  [
    "Kanu",
    "Bahia",
    4,
@@ -1360,20 +1381,6 @@
    ""
   ],
   [
-   "Mathías Villasanti",
-   "Grêmio",
-   4,
-   0,
-   ""
-  ],
-  [
-   "Memphis Depay",
-   "Corinthians",
-   4,
-   0,
-   ""
-  ],
-  [
    "Michel Araújo",
    "Bahia",
    1,
@@ -1418,6 +1425,13 @@
   [
    "Thiago Borbas",
    "Atlético-MG",
+   1,
+   1,
+   ""
+  ],
+  [
+   "Vanderlan",
+   "Bragantino",
    1,
    1,
    "suspenso"
@@ -1476,7 +1490,7 @@
    "Internacional",
    3,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Alisson",
@@ -1654,6 +1668,13 @@
    ""
   ],
   [
+   "Igor Marques",
+   "Mirassol",
+   3,
+   0,
+   "suspenso"
+  ],
+  [
    "Iván Román",
    "Atlético-MG",
    3,
@@ -1785,6 +1806,13 @@
    3,
    0,
    ""
+  ],
+  [
+   "Lucas Oliveira",
+   "Mirassol",
+   3,
+   0,
+   "suspenso"
   ],
   [
    "Lucas Romero",
@@ -2039,13 +2067,6 @@
    ""
   ],
   [
-   "Wallace",
-   "Grêmio",
-   3,
-   0,
-   ""
-  ],
-  [
    "Wallison Luiz",
    "Coritiba",
    3,
@@ -2104,6 +2125,13 @@
   [
    "Benjamín Rollheiser",
    "Santos",
+   2,
+   0,
+   "pendurado"
+  ],
+  [
+   "Brenner",
+   "Vasco",
    2,
    0,
    "pendurado"
@@ -2305,6 +2333,13 @@
    "pendurado"
   ],
   [
+   "Gustavinho",
+   "Bragantino",
+   2,
+   0,
+   "pendurado"
+  ],
+  [
    "Gustavo Cazonatti",
    "Mirassol",
    2,
@@ -2335,13 +2370,6 @@
   [
    "Igor Gomes",
    "Atlético-MG",
-   2,
-   0,
-   "pendurado"
-  ],
-  [
-   "Igor Marques",
-   "Mirassol",
    2,
    0,
    "pendurado"
@@ -2480,15 +2508,15 @@
    "pendurado"
   ],
   [
-   "Lucas Monzón",
-   "Botafogo",
+   "Lucas Freitas",
+   "Vasco",
    2,
    0,
    "pendurado"
   ],
   [
-   "Lucas Oliveira",
-   "Mirassol",
+   "Lucas Monzón",
+   "Botafogo",
    2,
    0,
    "pendurado"
@@ -2858,13 +2886,6 @@
    ""
   ],
   [
-   "Brenner",
-   "Vasco",
-   1,
-   0,
-   ""
-  ],
-  [
    "Brian Ocampo",
    "Coritiba",
    1,
@@ -3000,6 +3021,13 @@
   [
    "Danielzinho",
    "São Paulo",
+   1,
+   0,
+   ""
+  ],
+  [
+   "Danilo Barbosa",
+   "Grêmio",
    1,
    0,
    ""
@@ -3154,13 +3182,6 @@
   [
    "Gui Negão",
    "Corinthians",
-   1,
-   0,
-   ""
-  ],
-  [
-   "Gustavinho",
-   "Bragantino",
    1,
    0,
    ""
@@ -3371,13 +3392,6 @@
   [
    "Lucas Arcanjo",
    "Vitória",
-   1,
-   0,
-   ""
-  ],
-  [
-   "Lucas Freitas",
-   "Vasco",
    1,
    0,
    ""
@@ -3684,13 +3698,6 @@
    ""
   ],
   [
-   "Vanderlan",
-   "Bragantino",
-   1,
-   0,
-   ""
-  ],
-  [
    "Victor Hugo",
    "Atlético-MG",
    1,
@@ -3798,6 +3805,13 @@
   [
    "Zé Rafael",
    "Santos",
+   1,
+   0,
+   ""
+  ],
+  [
+   "Zé Roberto",
+   "Mirassol",
    1,
    0,
    ""

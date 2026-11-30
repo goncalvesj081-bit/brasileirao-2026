@@ -2,49 +2,6 @@
  "temporada": 2026,
  "jogos": [
   {
-   "id": "555103",
-   "rodada": 37,
-   "mandante": "Corinthians",
-   "visitante": "Grêmio",
-   "data": "2026-11-29T21:30:00Z",
-   "aoVivo": {
-    "gm": 3,
-    "gv": 0,
-    "minuto": null
-   }
-  },
-  {
-   "id": "555106",
-   "rodada": 37,
-   "mandante": "Internacional",
-   "visitante": "Bragantino",
-   "data": "2026-11-29T21:30:00Z",
-   "aoVivo": {
-    "gm": 1,
-    "gv": 0,
-    "minuto": null
-   }
-  },
-  {
-   "id": "555107",
-   "rodada": 37,
-   "mandante": "Mirassol",
-   "visitante": "Athletico-PR",
-   "data": "2026-11-29T21:30:00Z",
-   "aoVivo": {
-    "gm": 2,
-    "gv": 0,
-    "minuto": null
-   }
-  },
-  {
-   "id": "555100",
-   "rodada": 37,
-   "mandante": "Atlético-MG",
-   "visitante": "Vasco",
-   "data": "2026-11-29T22:30:00Z"
-  },
-  {
    "id": "555110",
    "rodada": 38,
    "mandante": "Athletico-PR",
