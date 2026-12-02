@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-01T05:44:27.535Z",
+ "atualizado": "2026-12-02T06:49:05.149Z",
  "clubes": {
   "Atlético-MG": [
    [
@@ -203,6 +203,18 @@
     "Botafogo",
     "Mirassol",
     6781
+   ],
+   [
+    "23 November 2026",
+    "Botafogo",
+    "São Paulo",
+    14305
+   ],
+   [
+    "28 November 2026",
+    "Botafogo",
+    "Bahia",
+    32171
    ]
   ],
   "Corinthians": [
@@ -631,6 +643,12 @@
     "Grêmio",
     "Athletico-PR",
     34769
+   ],
+   [
+    "18 November",
+    "Grêmio",
+    "Bahia",
+    48786
    ]
   ],
   "Internacional": [
