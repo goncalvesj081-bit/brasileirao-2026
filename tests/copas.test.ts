@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decidir, distribuirVagas, sortearCopa, type Copa, type Titulos } from "../src/modelo/copas";
+import { decidir, distribuirVagas, situacaoVagas, sortearCopa, type Copa, type Titulos } from "../src/modelo/copas";
 import { criarRng } from "../src/modelo/rng";
 import { classificacao } from "../src/modelo/classificacao";
 import { simular } from "../src/modelo/simular";
@@ -137,5 +137,56 @@ describe("pela posição x com títulos", () => {
     const s = simular({ tabela, restantes, n: 500, rand: criarRng(9), copas });
     expect(s.posLib.reduce((a, b) => a + b, 0)).toBeCloseTo(6, 5);
     expect(s.vagaLib.reduce((a, b) => a + b, 0)).toBeCloseTo(6, 5);
+  });
+});
+
+describe("situação das vagas de título", () => {
+  const copa = (o: Partial<Copa>): Copa => ({ nome: "X", confrontos: [], finalUnica: true, ...o });
+  const copas = (o: { cdb?: Partial<Copa>; lib?: Partial<Copa>; sula?: Partial<Copa> }) => ({
+    atualizado: "",
+    copaDoBrasil: copa({ nome: "Copa do Brasil", ...o.cdb }),
+    libertadores: copa({ nome: "Libertadores", ...o.lib }),
+    sulAmericana: copa({ nome: "Sul-Americana", ...o.sula }),
+  });
+  const naA = (c: string) => c.startsWith("C");
+  // C2 tem o G5 garantido; C16 não chega ao G5 e ainda pode cair; C10 não chega ao G5 e está salvo; C19 já caiu
+  const g5 = (c: string) => ({ garantido: c === "C2", possivel: c === "C2" });
+  const seguro = (c: string) => ({ garantido: c !== "C16" && c !== "C19", possivel: c !== "C19" });
+
+  it("campeão da Libertadores já no G5 e finalista da Copa do Brasil: duas vagas descem; a do outro finalista, se ele cair", () => {
+    const s = situacaoVagas(
+      copas({
+        lib: { campeao: "C2", vice: "Estudiantes" },
+        cdb: { confrontos: [{ a: "C16", b: "C2", saldoA: 0, faltam: ["neutro"] }] },
+        sula: { campeao: "Boca", vice: "C7" },
+      }),
+      naA,
+      g5,
+      seguro,
+    );
+    expect(s.titulos.map((t) => [t.clube, t.destino])).toEqual([
+      ["C2", "desce"],
+      ["C16", "talvez"],
+      ["C2", "desce"],
+    ]);
+    expect(s.titulos[1].podeCair).toBe(true);
+    expect([s.minimo, s.maximo]).toEqual([7, 8]);
+  });
+
+  it("finalista salvo e fora do G5 fica com a vaga; finalista já rebaixado libera a dele", () => {
+    const s = situacaoVagas(copas({ cdb: { campeao: "C10", vice: "C19" } }), naA, g5, seguro);
+    expect(s.titulos.map((t) => t.destino)).toEqual(["fica", "desce"]);
+    expect([s.minimo, s.maximo]).toEqual([6, 6]);
+  });
+
+  it("copa ainda sem finalistas definidos aparece como indefinida", () => {
+    const s = situacaoVagas(
+      copas({ cdb: { confrontos: [{ a: "C1", b: "C3", saldoA: 0, faltam: ["a", "b"] }, { a: "C5", b: "C9", saldoA: 0, faltam: ["a", "b"] }] } }),
+      naA,
+      g5,
+      seguro,
+    );
+    expect(s.titulos).toEqual([]);
+    expect(s.indefinidas).toEqual(["Copa do Brasil"]);
   });
 });
