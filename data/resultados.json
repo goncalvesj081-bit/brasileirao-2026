@@ -3330,6 +3330,96 @@
    "data": "2026-11-29T22:30:00Z",
    "gm": 0,
    "gv": 2
+  },
+  {
+   "id": "555110",
+   "rodada": 38,
+   "mandante": "Athletico-PR",
+   "visitante": "São Paulo",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "id": "555111",
+   "rodada": 38,
+   "mandante": "Bahia",
+   "visitante": "Atlético-MG",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "id": "555112",
+   "rodada": 38,
+   "mandante": "Bragantino",
+   "visitante": "Fluminense",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "id": "555113",
+   "rodada": 38,
+   "mandante": "Cruzeiro",
+   "visitante": "Internacional",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "id": "555114",
+   "rodada": 38,
+   "mandante": "Flamengo",
+   "visitante": "Chapecoense",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 0,
+   "gv": 0
+  },
+  {
+   "id": "555115",
+   "rodada": 38,
+   "mandante": "Grêmio",
+   "visitante": "Mirassol",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "id": "555116",
+   "rodada": 38,
+   "mandante": "Palmeiras",
+   "visitante": "Coritiba",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "id": "555117",
+   "rodada": 38,
+   "mandante": "Remo",
+   "visitante": "Corinthians",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 0,
+   "gv": 3
+  },
+  {
+   "id": "555118",
+   "rodada": 38,
+   "mandante": "Santos",
+   "visitante": "Botafogo",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 4,
+   "gv": 0
+  },
+  {
+   "id": "555119",
+   "rodada": 38,
+   "mandante": "Vasco",
+   "visitante": "Vitória",
+   "data": "2026-12-03T00:30:00Z",
+   "gm": 3,
+   "gv": 0
   }
  ]
 }

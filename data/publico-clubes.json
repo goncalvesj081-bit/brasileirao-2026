@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-02T17:21:26.829Z",
+ "atualizado": "2026-12-03T11:22:08.702Z",
  "clubes": {
   "Atlético-MG": [
    [
@@ -863,6 +863,12 @@
     "Mirassol",
     "Atlético-MG",
     7277
+   ],
+   [
+    "29 November 2026",
+    "Mirassol",
+    "Athletico-PR",
+    7295
    ]
   ],
   "Remo": [
@@ -1499,6 +1505,12 @@
     "Palmeiras",
     "Flamengo",
     38631
+   ],
+   [
+    "",
+    "Palmeiras",
+    "Coritiba",
+    22290
    ]
   ]
  }

@@ -1,6 +1,6 @@
 {
  "artilharia": {
-  "atualizado": "29/11/2026",
+  "atualizado": "03/12/2026",
   "fonte": "football-data.org",
   "lista": [
    [
@@ -14,14 +14,14 @@
     21
    ],
    [
-    "Gabriel Barbosa",
-    "Santos",
+    "Kaio Jorge",
+    "Cruzeiro",
     16
    ],
    [
-    "Kaio Jorge",
-    "Cruzeiro",
-    15
+    "Gabriel Barbosa",
+    "Santos",
+    16
    ],
    [
     "Samuel Lino",
@@ -69,6 +69,11 @@
     10
    ],
    [
+    "Breno Lopes",
+    "Coritiba",
+    10
+   ],
+   [
     "Neymar",
     "Santos",
     10
@@ -84,13 +89,13 @@
     9
    ],
    [
-    "Breno Lopes",
+    "Pedro Rocha",
     "Coritiba",
     9
    ],
    [
-    "Pedro Rocha",
-    "Coritiba",
+    "Kaio César",
+    "Corinthians",
     9
    ],
    [
@@ -104,13 +109,18 @@
     8
    ],
    [
-    "Jája Silva",
-    "Remo",
+    "Johan Carbonero",
+    "Internacional",
     8
    ],
    [
-    "Kaio César",
-    "Corinthians",
+    "Lucas Barbosa",
+    "Bragantino",
+    8
+   ],
+   [
+    "Jája Silva",
+    "Remo",
     8
    ],
    [
@@ -131,16 +141,6 @@
    [
     "Jhon Arias",
     "Palmeiras",
-    7
-   ],
-   [
-    "Johan Carbonero",
-    "Internacional",
-    7
-   ],
-   [
-    "Lucas Barbosa",
-    "Bragantino",
     7
    ],
    [
@@ -174,6 +174,11 @@
     6
    ],
    [
+    "Bidu",
+    "Corinthians",
+    6
+   ],
+   [
     "Alan Patrick",
     "Internacional",
     6
@@ -189,8 +194,28 @@
     6
    ],
    [
+    "Thiago Mendes",
+    "Vasco",
+    6
+   ],
+   [
+    "Hércules",
+    "Fluminense",
+    6
+   ],
+   [
     "Rodrigo Castillo",
     "Fluminense",
+    6
+   ],
+   [
+    "Yuri Alberto",
+    "Corinthians",
+    6
+   ],
+   [
+    "Alerrandro",
+    "Internacional",
     6
    ],
    [
@@ -229,23 +254,8 @@
     5
    ],
    [
-    "Bidu",
-    "Corinthians",
-    5
-   ],
-   [
-    "Thiago Mendes",
-    "Vasco",
-    5
-   ],
-   [
     "Erick",
     "Vitória",
-    5
-   ],
-   [
-    "Hércules",
-    "Fluminense",
     5
    ],
    [
@@ -256,16 +266,6 @@
    [
     "Alex Telles",
     "Botafogo",
-    5
-   ],
-   [
-    "Yuri Alberto",
-    "Corinthians",
-    5
-   ],
-   [
-    "Alerrandro",
-    "Internacional",
     5
    ],
    [
@@ -289,8 +289,18 @@
     5
    ],
    [
+    "Benjamín Rollheiser",
+    "Santos",
+    5
+   ],
+   [
     "Vitinho",
     "Internacional",
+    5
+   ],
+   [
+    "Kerwin Vargas",
+    "Athletico-PR",
     5
    ],
    [
@@ -299,8 +309,18 @@
     5
    ],
    [
+    "Alan Lescano",
+    "Vasco",
+    5
+   ],
+   [
     "Victor Hugo Gomes",
     "Atlético-MG",
+    4
+   ],
+   [
+    "Juninho Capixaba",
+    "Bragantino",
     4
    ],
    [
@@ -346,6 +366,11 @@
    [
     "Allan",
     "Palmeiras",
+    4
+   ],
+   [
+    "Éverton",
+    "Santos",
     4
    ],
    [
@@ -409,11 +434,6 @@
     4
    ],
    [
-    "Benjamín Rollheiser",
-    "Santos",
-    4
-   ],
-   [
     "Keny Arroyo",
     "Cruzeiro",
     4
@@ -426,11 +446,6 @@
    [
     "Kevin Serna",
     "Fluminense",
-    4
-   ],
-   [
-    "Kerwin Vargas",
-    "Athletico-PR",
     4
    ],
    [
@@ -449,19 +464,14 @@
     4
    ],
    [
+    "Gustavo Martins",
+    "Grêmio",
+    4
+   ],
+   [
     "Erick",
     "Bahia",
     4
-   ],
-   [
-    "Alan Lescano",
-    "Vasco",
-    4
-   ],
-   [
-    "Juninho Capixaba",
-    "Bragantino",
-    3
    ],
    [
     "Walter Clar",
@@ -520,6 +530,11 @@
    ],
    [
     "David Duarte",
+    "Bahia",
+    3
+   ],
+   [
+    "Mateo Sanabria",
     "Bahia",
     3
    ],
@@ -584,13 +599,13 @@
     3
    ],
    [
-    "Maurício Garcez",
-    "Chapecoense",
+    "Wesley Gassova",
+    "Cruzeiro",
     3
    ],
    [
-    "Gustavo Martins",
-    "Grêmio",
+    "Maurício Garcez",
+    "Chapecoense",
     3
    ],
    [
@@ -679,6 +694,11 @@
     2
    ],
    [
+    "Andreas Pereira",
+    "Palmeiras",
+    2
+   ],
+   [
     "Marlon",
     "Grêmio",
     2
@@ -756,11 +776,6 @@
    [
     "Marllon",
     "Remo",
-    2
-   ],
-   [
-    "Mateo Sanabria",
-    "Bahia",
     2
    ],
    [
@@ -851,11 +866,6 @@
    [
     "Reinaldo",
     "Mirassol",
-    2
-   ],
-   [
-    "Wesley Gassova",
-    "Cruzeiro",
     2
    ],
    [
@@ -959,6 +969,11 @@
     2
    ],
    [
+    "Renan Lodi",
+    "Atlético-MG",
+    2
+   ],
+   [
     "Henry Mosquera",
     "Bragantino",
     2
@@ -1014,11 +1029,6 @@
     1
    ],
    [
-    "Éverton",
-    "Flamengo",
-    1
-   ],
-   [
     "Eduardo Doma",
     "Chapecoense",
     1
@@ -1036,11 +1046,6 @@
    [
     "Ronaldo",
     "Internacional",
-    1
-   ],
-   [
-    "Andreas Pereira",
-    "Palmeiras",
     1
    ],
    [
@@ -1514,11 +1519,6 @@
     1
    ],
    [
-    "Renan Lodi",
-    "Atlético-MG",
-    1
-   ],
-   [
     "Damian Bobadilla",
     "São Paulo",
     1
@@ -1592,17 +1592,32 @@
     "Michel Araujo",
     "Bahia",
     1
+   ],
+   [
+    "Kanu",
+    "Bahia",
+    1
+   ],
+   [
+    "Gabriel Rojas",
+    "Cruzeiro",
+    1
+   ],
+   [
+    "Santiago Sosa",
+    "Vasco",
+    1
    ]
   ]
  },
  "assistencias": {
-  "atualizado": "30/11/2026",
+  "atualizado": "03/12/2026",
   "fonte": "ESPN",
   "lista": [
    [
     "Josué Pesqueira",
     "Coritiba",
-    11
+    12
    ],
    [
     "Andreas Pereira",
@@ -1618,6 +1633,11 @@
     "Jorge Carrascal",
     "Flamengo",
     9
+   ],
+   [
+    "Rodrigo Garro",
+    "Corinthians",
+    8
    ],
    [
     "Giovanni Augusto",
@@ -1640,23 +1660,18 @@
     7
    ],
    [
-    "Rodrigo Garro",
-    "Corinthians",
-    7
-   ],
-   [
     "João Cruz",
     "Athletico-PR",
     7
    ],
    [
-    "Keny Arroyo",
-    "Cruzeiro",
+    "Guillermo Varela",
+    "Flamengo",
     7
    ],
    [
-    "Guillermo Varela",
-    "Flamengo",
+    "Keny Arroyo",
+    "Cruzeiro",
     7
    ],
    [
@@ -1667,6 +1682,11 @@
    [
     "Igor Marques",
     "Mirassol",
+    6
+   ],
+   [
+    "José Luis Rodríguez",
+    "Vasco",
     6
    ],
    [
@@ -1690,13 +1710,13 @@
     5
    ],
    [
-    "Alerrando",
-    "Internacional",
+    "Gabriel Barbosa",
+    "Santos",
     5
    ],
    [
-    "José Luis Rodríguez",
-    "Vasco",
+    "Alerrando",
+    "Internacional",
     5
    ],
    [
@@ -1712,6 +1732,16 @@
    [
     "Henry Mosquera",
     "Bragantino",
+    5
+   ],
+   [
+    "Éverton Ribeiro",
+    "Bahia",
+    5
+   ],
+   [
+    "Vitinho",
+    "Corinthians",
     5
    ],
    [
@@ -1765,23 +1795,18 @@
     4
    ],
    [
-    "Jean Lucas",
-    "Bahia",
-    4
-   ],
-   [
     "Francis Amuzu",
     "Grêmio",
     4
    ],
    [
-    "Jorginho",
-    "Flamengo",
+    "Jean Lucas",
+    "Bahia",
     4
    ],
    [
-    "Gabriel Barbosa",
-    "Santos",
+    "Jorginho",
+    "Flamengo",
     4
    ],
    [
@@ -1805,11 +1830,6 @@
     4
    ],
    [
-    "Éverton Ribeiro",
-    "Bahia",
-    4
-   ],
-   [
     "Damián Bobadilla",
     "São Paulo",
     4
@@ -1821,6 +1841,11 @@
    ],
    [
     "Fagner",
+    "Cruzeiro",
+    4
+   ],
+   [
+    "Bruno Rodrigues",
     "Cruzeiro",
     4
    ],
@@ -1838,16 +1863,6 @@
     "Joaquín Piquerez",
     "Palmeiras",
     4
-   ],
-   [
-    "Vitinho",
-    "Corinthians",
-    4
-   ],
-   [
-    "Lucas Barbosa",
-    "Bragantino",
-    3
    ]
   ]
  },

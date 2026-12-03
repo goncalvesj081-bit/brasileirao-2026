@@ -1,5 +1,5 @@
 {
- "atualizado": "29/11/2026",
+ "atualizado": "03/12/2026",
  "lista": [
   [
    "Juninho Capixaba",
@@ -27,7 +27,7 @@
    "Bragantino",
    9,
    1,
-   "suspenso"
+   ""
   ],
   [
    "Álvaro Barreal",
@@ -41,7 +41,7 @@
    "Chapecoense",
    12,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Erick Pulgar",
@@ -139,7 +139,7 @@
    "Coritiba",
    6,
    1,
-   "suspenso"
+   ""
   ],
   [
    "Cacá",
@@ -167,6 +167,13 @@
    "Santos",
    9,
    0,
+   ""
+  ],
+  [
+   "Jádson",
+   "Athletico-PR",
+   9,
+   0,
    "suspenso"
   ],
   [
@@ -174,7 +181,7 @@
    "Cruzeiro",
    6,
    1,
-   "suspenso"
+   ""
   ],
   [
    "Jorge Carrascal",
@@ -212,11 +219,32 @@
    ""
   ],
   [
+   "Ruan",
+   "Atlético-MG",
+   9,
+   0,
+   "suspenso"
+  ],
+  [
    "Victor Gabriel",
    "Internacional",
    6,
    1,
    ""
+  ],
+  [
+   "Vitinho",
+   "Internacional",
+   9,
+   0,
+   "suspenso"
+  ],
+  [
+   "Zé Ricardo",
+   "Remo",
+   6,
+   1,
+   "suspenso"
   ],
   [
    "Agustín Giay",
@@ -230,6 +258,13 @@
    "Bragantino",
    5,
    1,
+   "pendurado"
+  ],
+  [
+   "Alan Franco",
+   "Atlético-MG",
+   8,
+   0,
    "pendurado"
   ],
   [
@@ -261,15 +296,15 @@
    "pendurado"
   ],
   [
-   "Fabrício Bruno",
-   "Cruzeiro",
+   "Erick Noriega",
+   "Grêmio",
    8,
    0,
    "pendurado"
   ],
   [
-   "Jádson",
-   "Athletico-PR",
+   "Fabrício Bruno",
+   "Cruzeiro",
    8,
    0,
    "pendurado"
@@ -345,18 +380,11 @@
    "pendurado"
   ],
   [
-   "Ruan",
-   "Atlético-MG",
-   8,
-   0,
-   "pendurado"
-  ],
-  [
    "Samuel Xavier",
    "Fluminense",
    5,
    1,
-   "suspenso"
+   "pendurado"
   ],
   [
    "Thiago Mendes",
@@ -373,13 +401,6 @@
    "pendurado"
   ],
   [
-   "Vitinho",
-   "Internacional",
-   8,
-   0,
-   "pendurado"
-  ],
-  [
    "Wálter Kannemann",
    "Grêmio",
    5,
@@ -392,20 +413,6 @@
    5,
    1,
    "pendurado"
-  ],
-  [
-   "Zé Ricardo",
-   "Remo",
-   5,
-   1,
-   "pendurado"
-  ],
-  [
-   "Alan Franco",
-   "Atlético-MG",
-   7,
-   0,
-   ""
   ],
   [
    "Alexander Barboza",
@@ -424,6 +431,13 @@
   [
    "Andreas Pereira",
    "Palmeiras",
+   4,
+   1,
+   ""
+  ],
+  [
+   "Arthur Cabral",
+   "Botafogo",
    4,
    1,
    ""
@@ -459,13 +473,6 @@
   [
    "Enzo Díaz",
    "São Paulo",
-   7,
-   0,
-   ""
-  ],
-  [
-   "Erick Noriega",
-   "Grêmio",
    7,
    0,
    ""
@@ -615,7 +622,7 @@
    "Corinthians",
    6,
    0,
-   "suspenso"
+   ""
   ],
   [
    "André Ramalho",
@@ -625,24 +632,24 @@
    ""
   ],
   [
-   "Arthur Cabral",
-   "Botafogo",
-   3,
-   1,
-   ""
-  ],
-  [
    "Bruno Gomes",
    "Internacional",
    6,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Bruno Pacheco",
    "Chapecoense",
    6,
    0,
+   ""
+  ],
+  [
+   "Carlos Eduardo",
+   "Mirassol",
+   3,
+   1,
    "suspenso"
   ],
   [
@@ -653,11 +660,18 @@
    ""
   ],
   [
+   "Djhordney Ferreira",
+   "São Paulo",
+   6,
+   0,
+   "suspenso"
+  ],
+  [
    "Edson Fernando",
    "Remo",
    3,
    1,
-   "suspenso"
+   ""
   ],
   [
    "Erick",
@@ -776,7 +790,7 @@
    "Coritiba",
    6,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Victor Hugo",
@@ -790,7 +804,7 @@
    "Grêmio",
    3,
    1,
-   "suspenso"
+   ""
   ],
   [
    "Wallison Luiz",
@@ -811,7 +825,7 @@
    "Vitória",
    6,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Alex Telles",
@@ -856,22 +870,8 @@
    "pendurado"
   ],
   [
-   "Carlos Eduardo",
-   "Mirassol",
-   2,
-   1,
-   "pendurado"
-  ],
-  [
    "David Duarte",
    "Bahia",
-   5,
-   0,
-   "pendurado"
-  ],
-  [
-   "Djhordney Ferreira",
-   "São Paulo",
    5,
    0,
    "pendurado"
@@ -907,6 +907,13 @@
   [
    "Gabriel Brazão",
    "Santos",
+   5,
+   0,
+   "pendurado"
+  ],
+  [
+   "Guilherme Arana",
+   "Fluminense",
    5,
    0,
    "pendurado"
@@ -1241,8 +1248,29 @@
    ""
   ],
   [
+   "Emanuel Britez",
+   "Vitória",
+   4,
+   0,
+   ""
+  ],
+  [
    "Fabrizio Angileri",
    "Corinthians",
+   4,
+   0,
+   ""
+  ],
+  [
+   "Felipe Morais",
+   "Cruzeiro",
+   4,
+   0,
+   ""
+  ],
+  [
+   "Ferreira",
+   "São Paulo",
    4,
    0,
    ""
@@ -1262,8 +1290,8 @@
    ""
   ],
   [
-   "Guilherme Arana",
-   "Fluminense",
+   "Gilberto",
+   "Athletico-PR",
    4,
    0,
    ""
@@ -1285,6 +1313,13 @@
   [
    "Gustavo Henrique",
    "Corinthians",
+   4,
+   0,
+   ""
+  ],
+  [
+   "Gustavo Marques",
+   "Bragantino",
    4,
    0,
    ""
@@ -1334,6 +1369,13 @@
   [
    "Khellven",
    "Palmeiras",
+   4,
+   0,
+   ""
+  ],
+  [
+   "Leonel Picco",
+   "Remo",
    4,
    0,
    ""
@@ -1395,6 +1437,13 @@
    ""
   ],
   [
+   "Nicolás Fonseca",
+   "Coritiba",
+   4,
+   0,
+   ""
+  ],
+  [
    "Pablo Maia",
    "São Paulo",
    4,
@@ -1434,7 +1483,7 @@
    "Bragantino",
    1,
    1,
-   "suspenso"
+   ""
   ],
   [
    "Wagner Leonardo",
@@ -1453,6 +1502,13 @@
   [
    "Willian Arão",
    "Santos",
+   4,
+   0,
+   ""
+  ],
+  [
+   "Yago Felipe",
+   "Chapecoense",
    4,
    0,
    ""
@@ -1528,6 +1584,13 @@
    ""
   ],
   [
+   "Caio Alexandre",
+   "Bahia",
+   3,
+   0,
+   "suspenso"
+  ],
+  [
    "Damián Bobadilla",
    "São Paulo",
    3,
@@ -1560,24 +1623,10 @@
    "Remo",
    3,
    0,
-   "suspenso"
-  ],
-  [
-   "Emanuel Britez",
-   "Vitória",
-   3,
-   0,
    ""
   ],
   [
    "Fagner",
-   "Cruzeiro",
-   3,
-   0,
-   ""
-  ],
-  [
-   "Felipe Morais",
    "Cruzeiro",
    3,
    0,
@@ -1598,11 +1647,11 @@
    ""
   ],
   [
-   "Ferreira",
-   "São Paulo",
+   "Fred",
+   "Atlético-MG",
    3,
    0,
-   ""
+   "suspenso"
   ],
   [
    "Gabriel Mec",
@@ -1612,17 +1661,17 @@
    ""
   ],
   [
+   "Gabriel Pereira",
+   "Vasco",
+   3,
+   0,
+   "suspenso"
+  ],
+  [
    "Gabriel Poveda",
    "Remo",
    0,
    1,
-   ""
-  ],
-  [
-   "Gilberto",
-   "Athletico-PR",
-   3,
-   0,
    ""
   ],
   [
@@ -1647,13 +1696,6 @@
    ""
   ],
   [
-   "Gustavo Marques",
-   "Bragantino",
-   3,
-   0,
-   ""
-  ],
-  [
    "Hércules",
    "Fluminense",
    3,
@@ -1672,7 +1714,7 @@
    "Mirassol",
    3,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Iván Román",
@@ -1801,18 +1843,11 @@
    ""
   ],
   [
-   "Leonel Picco",
-   "Remo",
-   3,
-   0,
-   ""
-  ],
-  [
    "Lucas Oliveira",
    "Mirassol",
    3,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Lucas Romero",
@@ -1899,13 +1934,6 @@
    ""
   ],
   [
-   "Nicolás Fonseca",
-   "Coritiba",
-   3,
-   0,
-   ""
-  ],
-  [
    "Nuno Moreira",
    "Vasco",
    3,
@@ -1917,7 +1945,7 @@
    "Cruzeiro",
    3,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Rafael Tolói",
@@ -1952,7 +1980,7 @@
    "Fluminense",
    3,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Riquelme Freitas",
@@ -1966,7 +1994,7 @@
    "Fluminense",
    3,
    0,
-   "suspenso"
+   ""
   ],
   [
    "Rodriguinho",
@@ -2081,13 +2109,6 @@
    ""
   ],
   [
-   "Yago Felipe",
-   "Chapecoense",
-   3,
-   0,
-   ""
-  ],
-  [
    "Yuri",
    "Mirassol",
    0,
@@ -2116,6 +2137,13 @@
    "pendurado"
   ],
   [
+   "Arthur Chaves",
+   "Botafogo",
+   2,
+   0,
+   "pendurado"
+  ],
+  [
    "Artur",
    "São Paulo",
    2,
@@ -2137,15 +2165,15 @@
    "pendurado"
   ],
   [
-   "Bruno Henrique",
-   "Internacional",
+   "Bruno Fuchs",
+   "Palmeiras",
    2,
    0,
    "pendurado"
   ],
   [
-   "Caio Alexandre",
-   "Bahia",
+   "Bruno Henrique",
+   "Internacional",
    2,
    0,
    "pendurado"
@@ -2277,13 +2305,6 @@
    "pendurado"
   ],
   [
-   "Fred",
-   "Atlético-MG",
-   2,
-   0,
-   "pendurado"
-  ],
-  [
    "Gabriel",
    "Mirassol",
    2,
@@ -2293,13 +2314,6 @@
   [
    "Gabriel Menino",
    "Santos",
-   2,
-   0,
-   "pendurado"
-  ],
-  [
-   "Gabriel Pereira",
-   "Vasco",
    2,
    0,
    "pendurado"
@@ -2531,6 +2545,13 @@
   [
    "Lucas Villalba",
    "Cruzeiro",
+   2,
+   0,
+   "pendurado"
+  ],
+  [
+   "Lucca Marques",
+   "São Paulo",
    2,
    0,
    "pendurado"
@@ -2872,13 +2893,6 @@
    ""
   ],
   [
-   "Arthur Chaves",
-   "Botafogo",
-   1,
-   0,
-   ""
-  ],
-  [
    "Bastos",
    "Botafogo",
    1,
@@ -2909,13 +2923,6 @@
   [
    "Bruno Duarte",
    "Vasco",
-   1,
-   0,
-   ""
-  ],
-  [
-   "Bruno Fuchs",
-   "Palmeiras",
    1,
    0,
    ""
@@ -3257,6 +3264,13 @@
    ""
   ],
   [
+   "Joao Victor",
+   "São Paulo",
+   1,
+   0,
+   ""
+  ],
+  [
    "João Victor",
    "Internacional",
    1,
@@ -3406,13 +3420,6 @@
   [
    "Lucas Taverna",
    "Coritiba",
-   1,
-   0,
-   ""
-  ],
-  [
-   "Lucca Marques",
-   "São Paulo",
    1,
    0,
    ""
@@ -3635,6 +3642,13 @@
    ""
   ],
   [
+   "Santiago Sosa",
+   "Vasco",
+   1,
+   0,
+   ""
+  ],
+  [
    "Saúl Ñíguez",
    "Flamengo",
    1,
@@ -3679,6 +3693,13 @@
   [
    "Tiquinho Soares",
    "Mirassol",
+   1,
+   0,
+   ""
+  ],
+  [
+   "Tiquinho Soares",
+   "Botafogo",
    1,
    0,
    ""
