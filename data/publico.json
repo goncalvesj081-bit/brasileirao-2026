@@ -1,5 +1,5 @@
 {
- "atualizado": "24/11/2026",
+ "atualizado": "04/12/2026",
  "maiores": [
   [
    67251,
@@ -18,6 +18,15 @@
    "Maracanã",
    "26 de julho",
    20
+  ],
+  [
+   66085,
+   "Flamengo",
+   "0-0",
+   "Chapecoense",
+   "Maracanã",
+   "2 de dezembro",
+   38
   ],
   [
    65838,
@@ -81,15 +90,6 @@
    "Maracanã",
    "19 de abril",
    12
-  ],
-  [
-   59250,
-   "Flamengo",
-   "3-0",
-   "Remo",
-   "Maracanã",
-   "19 de março",
-   7
   ]
  ],
  "menores": [
@@ -139,6 +139,15 @@
    4
   ],
   [
+   2575,
+   "Bragantino",
+   "2-1",
+   "Fluminense",
+   "Cícero de Souza Marques",
+   "2 de dezembro",
+   38
+  ],
+  [
    2796,
    "Bragantino",
    "0-0",
@@ -173,15 +182,6 @@
    "Arena Condá",
    "21 de novembro",
    36
-  ],
-  [
-   3456,
-   "Bragantino",
-   "1-0",
-   "Atlético-MG",
-   "Cícero de Souza Marques",
-   "4 de fevereiro",
-   2
   ]
  ]
 }
