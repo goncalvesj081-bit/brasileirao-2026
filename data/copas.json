@@ -1,8 +1,6 @@
 {
- "atualizado": "28/11/2026",
- "jogos": [
-  "2026-12-06T19:00Z"
- ],
+ "atualizado": "06/12/2026",
+ "jogos": [],
  "copaDoBrasil": {
   "nome": "Copa do Brasil",
   "finalUnica": true,
@@ -10,12 +8,13 @@
    {
     "a": "Grêmio",
     "b": "Palmeiras",
-    "saldoA": 0,
-    "faltam": [
-     "neutro"
-    ]
+    "saldoA": -1,
+    "faltam": [],
+    "vencedor": "Palmeiras"
    }
-  ]
+  ],
+  "campeao": "Palmeiras",
+  "vice": "Grêmio"
  },
  "libertadores": {
   "nome": "Libertadores",
