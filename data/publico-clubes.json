@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14T00:47:39.453Z",
+ "atualizado": "2026-12-14T18:58:50.983Z",
  "clubes": {
   "Atlético-MG": [
    [
@@ -103,6 +103,18 @@
     "Atlético-MG",
     "Cruzeiro",
     38072
+   ],
+   [
+    "25 November",
+    "Atlético-MG",
+    "Corinthians",
+    20588
+   ],
+   [
+    "29 November",
+    "Atlético-MG",
+    "Vasco",
+    23782
    ]
   ],
   "Bahia": [
@@ -459,6 +471,24 @@
     "Cruzeiro",
     "Remo",
     29516
+   ],
+   [
+    "5 November",
+    "Cruzeiro",
+    "Bahia",
+    19166
+   ],
+   [
+    "18 November",
+    "Cruzeiro",
+    "Palmeiras",
+    49664
+   ],
+   [
+    "2 December",
+    "Cruzeiro",
+    "Internacional",
+    59928
    ]
   ],
   "Flamengo": [
@@ -1247,6 +1277,18 @@
     "São Paulo",
     "Corinthians",
     12786
+   ],
+   [
+    "19 November 2026",
+    "São Paulo",
+    "Fluminense",
+    24503
+   ],
+   [
+    "26 November 2026",
+    "São Paulo",
+    "Remo",
+    16372
    ]
   ],
   "Vasco": [
