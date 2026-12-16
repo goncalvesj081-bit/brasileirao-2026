@@ -183,3 +183,83 @@ export function distribuirVagas(ordem: number[], titulos: Titulos, indice: (club
   }
   return { lib, sula, corteLib, corteSula };
 }
+
+// ---------- vagas que as copas já abriram (sem sortear nada) ----------
+
+/**
+ * O que acontece com uma vaga de título:
+ * - "desce": o clube já tem vaga garantida pela tabela (ou já pegou outra por título), então ela vai para o próximo colocado;
+ * - "fica": o clube não chega ao G5 nem pode cair, então ele mesmo ocupa a vaga;
+ * - "talvez": depende de onde o clube termina (G5 e, na Copa do Brasil, rebaixamento).
+ */
+export type DestinoVaga = "desce" | "fica" | "talvez";
+
+export interface VagaDeTitulo {
+  copa: string;
+  clube: string;
+  /** "campeão", "vice" ou "finalista" (final da Copa do Brasil ainda por jogar: os dois vão) */
+  papel: "campeão" | "vice" | "finalista";
+  destino: DestinoVaga;
+  /** só na Copa do Brasil: o clube ainda pode cair (aí a vaga desce) */
+  podeCair: boolean;
+  /** só na Copa do Brasil: o clube já caiu com certeza */
+  caiu: boolean;
+  /** o clube ainda pode terminar no G5 pela tabela */
+  podeG5: boolean;
+}
+
+export interface SituacaoVagas {
+  pelaTabela: number;
+  /** vagas de título já certas (finalistas da Copa do Brasil e campeões continentais brasileiros da Série A) */
+  titulos: VagaDeTitulo[];
+  /** copas cujos donos das vagas ainda não estão definidos */
+  indefinidas: string[];
+  /** a Libertadores vai, no mínimo e no máximo, até esta posição (1-based), contando só as vagas que já existem */
+  minimo: number;
+  maximo: number;
+}
+
+/**
+ * Situação das vagas de título hoje. `g5` e `seguro` dizem, para um clube, se ele já tem o G5 garantido,
+ * se ainda pode chegar lá, se já está livre da queda e se ainda pode se livrar dela (contas de matematica.ts).
+ */
+export function situacaoVagas(
+  copas: Copas,
+  naSerieA: (clube: string) => boolean,
+  g5: (clube: string) => { garantido: boolean; possivel: boolean },
+  seguro: (clube: string) => { garantido: boolean; possivel: boolean },
+): SituacaoVagas {
+  const titulos: VagaDeTitulo[] = [];
+  const indefinidas: string[] = [];
+  const jaTem = new Set<string>();
+  const add = (copa: string, clube: string, papel: VagaDeTitulo["papel"], cbf: boolean) => {
+    const g = g5(clube);
+    const s = cbf ? seguro(clube) : { garantido: true, possivel: true };
+    const caiu = cbf && !s.possivel;
+    let destino: DestinoVaga;
+    // vaga de quem já tem outra vaga de título, de quem já está no G5 ou (Copa do Brasil) de quem já caiu: desce
+    if (jaTem.has(clube) || g.garantido || caiu) destino = "desce";
+    else if (!g.possivel && s.garantido) destino = "fica";
+    else destino = "talvez";
+    if (!caiu) jaTem.add(clube);
+    titulos.push({ copa, clube, papel, destino, podeCair: cbf && !s.garantido, caiu, podeG5: g.possivel });
+  };
+
+  // continentais primeiro: a vaga é do campeão mesmo que ele caia
+  for (const copa of [copas.libertadores, copas.sulAmericana]) {
+    if (copa.campeao) {
+      if (naSerieA(copa.campeao)) add(copa.nome, copa.campeao, "campeão", false);
+    } else if (copa.confrontos.some((c) => naSerieA(c.a) || naSerieA(c.b))) indefinidas.push(copa.nome);
+  }
+  const cdb = copas.copaDoBrasil;
+  if (cdb.campeao && cdb.vice) {
+    for (const [c, papel] of [[cdb.campeao, "campeão"], [cdb.vice, "vice"]] as const) if (naSerieA(c)) add(cdb.nome, c, papel, true);
+  } else if (cdb.confrontos.length === 1 && !cdb.confrontos[0].vencedor) {
+    for (const c of [cdb.confrontos[0].a, cdb.confrontos[0].b]) if (naSerieA(c)) add(cdb.nome, c, "finalista", true);
+  } else if (cdb.confrontos.length) indefinidas.push(cdb.nome);
+
+  const pelaTabela = VAGAS.libertadoresLiga;
+  const desce = titulos.filter((t) => t.destino === "desce").length;
+  const talvez = titulos.filter((t) => t.destino === "talvez").length;
+  return { pelaTabela, titulos, indefinidas, minimo: pelaTabela + desce, maximo: pelaTabela + desce + talvez };
+}

@@ -1,6 +1,8 @@
 import { clube } from "../../config/clubes";
-import { copas, tabela } from "../dados";
-import { golsPelasForcas, sortearCopa, VAGAS, type Copa } from "../modelo/copas";
+import { CORTES, temporada } from "../../config/temporada";
+import { copas, restantes, tabela } from "../dados";
+import { golsPelasForcas, situacaoVagas, sortearCopa, VAGAS, type Copa, type VagaDeTitulo } from "../modelo/copas";
+import { maximos, metaTopK } from "../modelo/matematica";
 import { forcas } from "../modelo/forcas";
 import { criarRng } from "../modelo/rng";
 import type { ResultadoSimulacao } from "../modelo/simular";
@@ -50,9 +52,52 @@ function blocoCopa(copa: Copa, efeito: string): Html {
     )}</div></section>`;
 }
 
+/** O que acontece com cada vaga de título, em uma frase. */
+function fraseVaga(t: VagaDeTitulo, repetido: boolean): string {
+  const quem = t.papel === "finalista" ? `${t.clube}, finalista` : `${t.clube}, ${t.papel}`;
+  if (t.destino === "desce") {
+    const porque = repetido ? "já tem a outra vaga de título" : t.caiu ? "caiu para a Série B" : "já tem vaga garantida pela tabela";
+    return `${quem}: ${porque}, então a vaga desce para o próximo colocado.`;
+  }
+  if (t.destino === "fica") return `${quem}: fica com a vaga (não chega ao G${VAGAS.libertadoresLiga} pela tabela).`;
+  const se = [t.podeG5 ? `terminar no G${VAGAS.libertadoresLiga}` : "", t.podeCair ? "cair para a Série B" : ""].filter(Boolean).join(" ou ");
+  return `${quem}: se ${se}, a vaga desce; senão, fica com ele.`;
+}
+
+/** Vagas que as copas já abriram e até onde isso leva a Libertadores, sem depender de sorteio. */
+function situacaoAgora(): Html {
+  const max = maximos(tabela, restantes);
+  const naSerieA = (c: string) => tabela.some((t) => t.clube === c);
+  const meta = (c: string, k: number) => {
+    const m = metaTopK(c, k, tabela, max);
+    return { garantido: m.garantido, possivel: m.possivel };
+  };
+  const s = situacaoVagas(copas, naSerieA, (c) => meta(c, VAGAS.libertadoresLiga), (c) => meta(c, temporada.clubes - CORTES.rebaixados));
+  if (!s.titulos.length) return html``;
+  const total = s.pelaTabela + s.titulos.length;
+  const vistos = new Set<string>();
+  const condicoes = s.titulos
+    .filter((t) => t.destino === "talvez")
+    .map((t) => (t.podeCair && !t.podeG5 ? `${t.clube} rebaixado` : t.podeG5 && !t.podeCair ? `${t.clube} no G${VAGAS.libertadoresLiga}` : `depende de onde ${t.clube} termina`));
+  const alcance =
+    s.minimo === s.maximo
+      ? html`até o <b>${s.minimo}º</b>`
+      : html`até o <b>${s.minimo}º</b>, ou até o <b>${s.maximo}º</b> (${condicoes.join("; ")})`;
+  return html`<div class="situacao-vagas">
+    <p><b>${total} vagas</b> na Libertadores hoje: ${s.pelaTabela} pela tabela e ${s.titulos.length} pelas copas.</p>
+    <ul>${s.titulos.map((t) => {
+      const frase = fraseVaga(t, vistos.has(t.clube));
+      if (!t.caiu) vistos.add(t.clube);
+      return html`<li><span class="copa-nome">${t.copa}</span><span class="linha">${escudo(t.clube, 18)}<span>${frase}</span></span></li>`;
+    })}</ul>
+    <p>Com isso, a Libertadores vai pela tabela ${alcance}.${s.indefinidas.length ? ` Ainda pode mudar: ${s.indefinidas.join(" e ")}.` : ""}</p>
+  </div>`;
+}
+
 export function telaVagas(res: ResultadoSimulacao): Html {
   return html`<h2>Até onde vai a Libertadores</h2>
     <p class="sub">Pela tabela, o Brasileirão dá ${VAGAS.libertadoresLiga} vagas: do 1º ao 4º direto na fase de grupos e o 5º na pré. A Copa do Brasil dá mais ${VAGAS.libertadoresCopa}, e os campeões da Libertadores e da Sul-Americana, se forem brasileiros, mais uma cada. Quando quem ganha essas vagas já está classificado pela tabela, a vaga desce para o próximo colocado.</p>
+    ${situacaoAgora()}
     ${corte(res.corteLib, res.n, "c-lib")}
     <p class="note">Em quantos dos ${res.n.toLocaleString("pt-BR")} campeonatos simulados a Libertadores chegou até cada posição. Pela posição, quem ganha uma copa e termina dentro dessa faixa conta como qualquer outro; quem ganha e termina fora dela não conta.</p>
     <h2>Até onde vai a Sul-Americana</h2>
