@@ -1,0 +1,68 @@
+{
+ "atualizado": "",
+ "jogos": [],
+ "copaDoBrasil": {
+  "nome": "Copa do Brasil",
+  "finalUnica": true,
+  "confrontos": [],
+  "candidatos": {
+   "clubes": [
+    "Athletico-PR",
+    "Atlético-MG",
+    "Bahia",
+    "Bragantino",
+    "Corinthians",
+    "Coritiba",
+    "Cruzeiro",
+    "Flamengo",
+    "Fluminense",
+    "Fortaleza",
+    "Grêmio",
+    "Juventude",
+    "Mirassol",
+    "Novorizontino",
+    "Palmeiras",
+    "Santos",
+    "São Paulo",
+    "Vasco",
+    "Vila Nova",
+    "Vitória"
+   ],
+   "fora": 0
+  }
+ },
+ "libertadores": {
+  "nome": "Libertadores",
+  "finalUnica": true,
+  "confrontos": [],
+  "candidatos": {
+   "clubes": [
+    "Palmeiras",
+    "Flamengo",
+    "Cruzeiro",
+    "Fluminense",
+    "Bahia",
+    "Athletico-PR",
+    "Santos",
+    "Grêmio"
+   ],
+   "fora": 8
+  }
+ },
+ "sulAmericana": {
+  "nome": "Sul-Americana",
+  "finalUnica": true,
+  "confrontos": [],
+  "candidatos": {
+   "clubes": [
+    "Bragantino",
+    "Vasco",
+    "Atlético-MG",
+    "São Paulo",
+    "Corinthians",
+    "Coritiba"
+   ],
+   "fora": 10
+  }
+ }
+}

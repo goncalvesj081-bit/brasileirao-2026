@@ -1,6 +1,7 @@
 import "./estilos.css";
 import { bolao } from "../config/bolao";
-import { aplicarPlacares, meta, situacao } from "./dados";
+import { temporada } from "../config/temporada";
+import { aplicarPlacares, meta, resultados, semTabela, situacao } from "./dados";
 import { iniciarAoVivo, ultimaBusca } from "./aovivo";
 import { aoMudar, agendarUsuario, simularReal, sincronizarComJogosReais } from "./estado";
 import { lerRota, link, redirecionamento, ROTA_INICIAL, SECOES, tituloDa, type Rota } from "./router";
@@ -27,12 +28,15 @@ import {
   telaSimulador,
 } from "./telas/simulador";
 import { escudo, gravarPref, seletor } from "./ui/componentes";
-import { dataHora } from "./ui/formato";
+import { dataHora, diaMes } from "./ui/formato";
 import { html, type Html } from "./ui/html";
 import { abasInferiores, listaClubes, navegacao } from "./ui/lateral";
 import { compartilhar, compartilharRodada } from "./ui/compartilhar";
+import { telaPreTemporada } from "./telas/pretemporada";
+import { arquivada, avisoArquivo, enderecoTemporada, outrasTemporadas } from "./ui/temporadas";
 import { vigiarVersao } from "./versao";
 
+const { ano } = temporada;
 const $ = (id: string) => document.getElementById(id)!;
 
 function rotaAtual(): Rota {
@@ -50,7 +54,19 @@ const topoDe = (id: string, vista: string) => {
   return seletor(s.vistas, vista, (k) => link(id, k), s.rotulo);
 };
 
-function conteudo(r: Rota): Html {
+/** Sem nenhum jogo disputado, o modelo não distingue os times. */
+const avisoInicio = (r: Rota): Html =>
+  !resultados.length && !semTabela && ["tabela", "chances", "jogos", "simular", "clube", "comparar"].includes(r.secao)
+    ? html`<p class="aviso">O campeonato começa em ${diaMes(temporada.inicio)}. Até lá, o modelo trata os 20 times como iguais; as chances ganham sentido conforme os jogos acontecem.</p>`
+    : html``;
+
+/** Telas que não dependem da tabela de jogos. */
+const SEM_JOGOS = new Set(["mais", "sobre", "admin", "serie-b", "bolao"]);
+
+const conteudo = (r: Rota): Html => html`${avisoArquivo()}${avisoInicio(r)}${tela(r)}`;
+
+function tela(r: Rota): Html {
+  if (semTabela && !SEM_JOGOS.has(r.secao)) return telaPreTemporada(r.clube);
   switch (r.secao) {
     case "tabela":
       return telaClassificacao(r.vista);
@@ -108,11 +124,12 @@ function desenhar() {
 function desenharTudo() {
   const titulo = tituloDa(rota);
   const inicio = rota.secao === "tabela" && rota.vista === "geral";
-  document.title = inicio ? "Brasileirão 2026" : `${titulo}, Brasileirão 2026`;
-  $("pageTitle").innerHTML = String(rota.clube ? html`${escudoTitulo(rota.clube)}${titulo}` : inicio ? html`Brasileirão <span>2026</span>` : html`${titulo}`);
+  document.title = inicio ? `Brasileirão ${ano}` : `${titulo}, Brasileirão ${ano}`;
+  $("pageTitle").innerHTML = String(rota.clube ? html`${escudoTitulo(rota.clube)}${titulo}` : inicio ? html`Brasileirão <span>${ano}</span>` : html`${titulo}`);
   $("fonte").innerHTML = rota.clube || rota.secao === "mais" || rota.secao === "sobre" || rota.secao === "serie-b" || rota.secao === "admin" ? "" : String(fonte());
   $("sideNav").innerHTML = String(navegacao(rota));
   $("sideClubs").innerHTML = String(listaClubes(rota));
+  $("sideTemporadas").innerHTML = String(html`${outrasTemporadas().map((a) => html`<a href="${enderecoTemporada(a)}">Brasileirão ${a}</a>`)}`);
   $("abas").innerHTML = String(abasInferiores(rota));
   if (rota.secao !== "bolao") foraDoBolao();
   $("main").innerHTML = String(conteudo(rota));
@@ -269,7 +286,7 @@ aoCalcularSerieB(() => {
 sincronizarComJogosReais();
 desenhar();
 vigiarVersao();
-simularReal();
+if (!semTabela) simularReal();
 
 // placar ao vivo de minuto em minuto (ESPN); jogo encerrado já conta na tabela e nas chances
 iniciarAoVivo((ps) => {
@@ -289,7 +306,7 @@ if (import.meta.env.PROD && rota.secao !== "admin") {
 }
 
 // app instalável e uso sem internet (só no site publicado; no desenvolvimento atrapalharia o recarregamento)
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+if (import.meta.env.PROD && !arquivada && "serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 agendarUsuario(0);

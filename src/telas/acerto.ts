@@ -2,7 +2,7 @@
 
 import { nomesClubes, resultados } from "../dados";
 import { medirAcerto, previsoes } from "../modelo/acerto";
-import { escudo } from "../ui/componentes";
+import { escudo, vazio } from "../ui/componentes";
 import { dec, pct } from "../ui/formato";
 import { cru, html, type Html } from "../ui/html";
 
@@ -31,6 +31,7 @@ function grafico(faixas: { media: number; n: number; aconteceu: number }[]): Htm
 }
 
 export function telaAcerto(): Html {
+  if (!resultados.length) return vazio("O acerto do modelo aparece depois dos primeiros jogos.");
   const chave = resultados.length;
   if (cache?.chave === chave) return cache.html;
   const prev = previsoes(nomesClubes, resultados);

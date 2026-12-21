@@ -27,6 +27,38 @@ export interface Copa {
   finalUnica: boolean;
   campeao?: string;
   vice?: string;
+  /** enquanto o mata-mata não começa: de quem se sorteiam as oitavas, com `fora` times médios completando */
+  candidatos?: { clubes: string[]; fora: number };
+}
+
+export const TIME_DE_FORA = "Times de fora da Série A";
+
+/** Copa cujo mata-mata ainda não saiu: campeão e vice são sorteados entre os candidatos. */
+export function copaInicial(nome: string, clubes: string[], fora: number): Copa {
+  return { nome, finalUnica: true, confrontos: [], candidatos: { clubes, fora } };
+}
+
+/** As três copas no começo da temporada. */
+export function copasIniciais(serieA: string[], previstas = temporada.copas): Copas {
+  const { libertadores: L, sulAmericana: S } = previstas ?? { libertadores: { clubes: [], fora: 0 }, sulAmericana: { clubes: [], fora: 0 } };
+  return {
+    atualizado: "",
+    jogos: [],
+    copaDoBrasil: copaInicial("Copa do Brasil", serieA, 0),
+    libertadores: copaInicial("Libertadores", L.clubes, L.fora),
+    sulAmericana: copaInicial("Sul-Americana", S.clubes, S.fora),
+  };
+}
+
+/** Oitavas sorteadas entre os candidatos, em ida e volta. */
+function oitavasSorteadas({ clubes, fora }: NonNullable<Copa["candidatos"]>, rand: () => number): Confronto[] {
+  const pote = [...clubes, ...new Array<string>(fora).fill(TIME_DE_FORA)];
+  if (pote.length < 16) return [];
+  for (let i = 0; i < 16; i++) {
+    const k = i + Math.floor(rand() * (pote.length - i));
+    [pote[i], pote[k]] = [pote[k], pote[i]];
+  }
+  return Array.from({ length: 8 }, (_, i) => ({ a: pote[2 * i], b: pote[2 * i + 1], saldoA: 0, faltam: ["a", "b"] }));
 }
 
 export interface Copas {
@@ -65,7 +97,10 @@ export function decidir(c: Confronto, rand: () => number, gols: GolsCopa = golsM
 /** Sorteia o que falta da copa e devolve campeão e vice. */
 export function sortearCopa(copa: Copa, rand: () => number, gols?: GolsCopa): { campeao: string; vice: string } | null {
   if (copa.campeao && copa.vice) return { campeao: copa.campeao, vice: copa.vice };
-  if (!copa.confrontos.length) return null;
+  if (!copa.confrontos.length) {
+    const confrontos = copa.candidatos ? oitavasSorteadas(copa.candidatos, rand) : [];
+    return confrontos.length ? sortearCopa({ ...copa, confrontos }, rand, gols) : null;
+  }
   // a fase atual já é a final
   if (copa.confrontos.length === 1) {
     const c = copa.confrontos[0];

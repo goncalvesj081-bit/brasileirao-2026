@@ -1,5 +1,6 @@
 // "O que mudou desde a sua última visita" para o meu time, e avisos no celular (app instalado).
 
+import { temporada } from "../../config/temporada";
 import { meta, posicao } from "../dados";
 import { sims } from "../estado";
 import { chancesSim } from "../modelo/simular";
@@ -8,6 +9,9 @@ import { favorito } from "./favorito";
 import { pct } from "./formato";
 import { html, type Html } from "./html";
 
+// por temporada: comparar o fim de uma com o começo da outra não diz nada
+const VISTO = `visto-${temporada.ano}`,
+  DIFERENCA = `diferenca-${temporada.ano}`;
 type Snap = { atualizado: string; clube: string; ch: Record<string, number> };
 const ROT: Record<string, string> = { c: "Título", l: "Libertadores", s: "Sul-Americana", r: "Queda" };
 
@@ -26,16 +30,16 @@ export function mudancasDesdeUltimaVisita(): Html {
   if (!clube || !res) return html``;
   const agora = chancesSim(res, posicao(clube), modoVagas());
   const atual: Snap = { atualizado: meta.atualizado, clube, ch: { ...agora } };
-  const visto = ler<Snap>("visto");
-  let dif = ler<{ de: Snap; para: Snap }>("diferenca");
+  const visto = ler<Snap>(VISTO);
+  let dif = ler<{ de: Snap; para: Snap }>(DIFERENCA);
   if (!visto || visto.clube !== clube) {
-    gravarPref("visto", JSON.stringify(atual));
+    gravarPref(VISTO, JSON.stringify(atual));
     return html``;
   }
   if (visto.atualizado !== meta.atualizado) {
     dif = { de: visto, para: atual };
-    gravarPref("diferenca", JSON.stringify(dif));
-    gravarPref("visto", JSON.stringify(atual));
+    gravarPref(DIFERENCA, JSON.stringify(dif));
+    gravarPref(VISTO, JSON.stringify(atual));
   }
   if (!dif || dif.para.atualizado !== meta.atualizado || dif.de.clube !== clube) return html``;
   const itens = Object.keys(ROT).filter((k) => Math.abs((dif!.para.ch[k] ?? 0) - (dif!.de.ch[k] ?? 0)) >= 0.03);

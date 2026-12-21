@@ -16,7 +16,7 @@ import { html, type Html } from "../ui/html";
 import { dataDoDado, fotoTecnico } from "./numeros";
 import { telaTorcida } from "./torcida";
 import { faixaPossivel, maximos, metaTopK, type Meta } from "../modelo/matematica";
-import { CORTES } from "../../config/temporada";
+import { CORTES, temporada } from "../../config/temporada";
 import { favorito } from "../ui/favorito";
 
 export function telaClube(clube: string, aba: string): Html {
@@ -155,7 +155,7 @@ function jogos(clube: string): Html {
   const feitos = jogosDoClube(clube, resultados).reverse();
   return html`<section class="tsec"><h3>Jogos restantes</h3>${tabelaJogos(clube, jogosRestantes(clube))}
       <p class="note">“x” é jogo em casa e “@”, fora.</p></section>
-    <section class="tsec"><h3>Resultados em 2026</h3>
+    <section class="tsec"><h3>Resultados em ${temporada.ano}</h3>
       <div class="box sem-linha"><table class="tab">
         <thead><tr><th class="l">Rod.</th><th class="l">Adversário</th><th>Placar</th><th></th></tr></thead>
         <tbody>${feitos.map(
@@ -175,7 +175,7 @@ function destaques(clube: string): Html {
       ${tec
         ? html`<div class="tecnico">${fotoTecnico(tec, 76)}<div><p class="big-line">${tec[0]}</p><p class="note">No cargo desde ${tec[1]}.</p></div></div>`
         : html`<p class="note">Sem informação.</p>`}
-      <p class="note">${trocas.length ? `Trocas em 2026: ${trocas.map((t) => `${t[1]} saiu em ${t[3]}, entrou ${t[4]}`).join("; ")}.` : "Sem trocas de técnico em 2026."}</p>
+      <p class="note">${trocas.length ? `Trocas em ${temporada.ano}: ${trocas.map((t) => `${t[1]} saiu em ${t[3]}, entrou ${t[4]}`).join("; ")}.` : `Sem trocas de técnico em ${temporada.ano}.`}</p>
       ${dataDoDado(pessoas.tecnicos)}</section></div>
     <div class="coluna"><section class="tsec"><h3>Artilheiros no Brasileirão</h3>
       ${art.length ? lista(art, "gol", "gols") : html`<p class="note">Sem dados atualizados.</p>`}

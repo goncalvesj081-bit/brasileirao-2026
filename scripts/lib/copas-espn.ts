@@ -1,8 +1,8 @@
 // Situação das copas (Copa do Brasil, Libertadores, Sul-Americana) pela API pública da ESPN, sem chave.
 // Monta o mesmo formato de data/copas.json. Se algo der errado, quem chama mantém o arquivo anterior.
 
-import { clubePorNomeApi } from "../../config/clubes";
-import type { Confronto, Copa, Copas, Mando } from "../../src/modelo/copas";
+import { CLUBES, clubePorNomeApi } from "../../config/clubes";
+import { copasIniciais, type Confronto, type Copa, type Copas, type Mando } from "../../src/modelo/copas";
 
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 
@@ -140,14 +140,14 @@ export function datasPendentes(eventos: EspnEvento[]): string[] {
     .map((e) => e.date);
 }
 
-export async function buscarCopas(ano: number, agora = new Date()): Promise<Copas> {
+/** Mata-mata que ainda não apareceu: fica o que já estava gravado ou, no começo do ano, os candidatos da temporada. */
+export async function buscarCopas(ano: number, anterior: Copas | null = null, agora = new Date()): Promise<Copas> {
+  const reserva = anterior ?? copasIniciais(CLUBES.map((c) => c.nome));
   const copas = {} as Record<keyof typeof LIGAS, Copa>;
   const datas: string[] = [];
   for (const [k, l] of Object.entries(LIGAS) as [keyof typeof LIGAS, (typeof LIGAS)[keyof typeof LIGAS]][]) {
     const evs = await eventos(l.slug, meses(ano));
-    const copa = montarCopa(evs, l.nome);
-    if (!copa) throw new Error(`${l.nome}: nenhum jogo de mata-mata encontrado.`);
-    copas[k] = copa;
+    copas[k] = montarCopa(evs, l.nome) ?? reserva[k];
     datas.push(...datasPendentes(evs));
   }
   return { atualizado: agora.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }), jogos: [...new Set(datas)].sort(), ...copas };

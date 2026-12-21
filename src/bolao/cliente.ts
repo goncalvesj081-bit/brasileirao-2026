@@ -17,7 +17,8 @@ import {
 } from "firebase/auth";
 import { collection, doc, getDoc, getDocs, getFirestore, query, serverTimestamp, setDoc, deleteDoc, where } from "firebase/firestore";
 import { FIREBASE } from "../../config/firebase";
-import { fotoSegura, type LinhaRanking } from "../modelo/bolao";
+import { temporada } from "../../config/temporada";
+import { docBolao, fotoSegura, type LinhaRanking } from "../modelo/bolao";
 import type { Perfil } from "../modelo/perfil";
 
 const app = initializeApp(FIREBASE);
@@ -82,13 +83,13 @@ export const salvarPalpite = (uid: string, jogo: string, rodada: number, gm: num
 export const apagarPalpite = (uid: string, jogo: string) => deleteDoc(doc(db, "palpites", `${uid}_${jogo}`));
 
 export async function ranking(): Promise<{ linhas: LinhaRanking[]; atualizado: Date | null }> {
-  const d = await getDoc(doc(db, "publico", "ranking"));
+  const d = await getDoc(doc(db, "publico", docBolao("ranking", temporada.ano)));
   const x = d.data();
   return { linhas: (x?.linhas as LinhaRanking[]) ?? [], atualizado: x?.atualizado?.toDate?.() ?? null };
 }
 /** Palpites de todo mundo nos jogos da rodada que já começaram: jogo → [uid, gm, gv][] */
 export async function revelados(rodada: number): Promise<Record<string, [string, number, number][]>> {
-  const d = await getDoc(doc(db, "publico", `rodada-${rodada}`));
+  const d = await getDoc(doc(db, "publico", docBolao("rodada", temporada.ano, rodada)));
   return (d.data()?.jogos as Record<string, [string, number, number][]>) ?? {};
 }
 export async function nomes(): Promise<Record<string, { nome: string; foto: string }>> {

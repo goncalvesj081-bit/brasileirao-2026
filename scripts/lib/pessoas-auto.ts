@@ -335,8 +335,8 @@ interface EspnLider {
 }
 
 /** Líderes de assistências do Brasileirão na ESPN (os 50 primeiros, com quem não marcou gol). */
-export async function buscarAssistencias(): Promise<[string, string, number][]> {
-  const r = await json<{ stats: { name: string; leaders: EspnLider[] }[] }>("https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/statistics");
+export async function buscarAssistencias(ano: number): Promise<[string, string, number][]> {
+  const r = await json<{ stats: { name: string; leaders: EspnLider[] }[] }>(`https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/statistics?season=${ano}`);
   const lideres = r.stats.find((s) => s.name === "assistsLeaders")?.leaders ?? [];
   const lista = lideres
     .map((l) => [l.athlete.displayName, clubePorNomeApi(l.athlete.team?.displayName, l.athlete.team?.name)?.nome, Math.round(l.value)] as const)

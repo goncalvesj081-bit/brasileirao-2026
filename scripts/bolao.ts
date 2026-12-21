@@ -11,10 +11,14 @@ import { cert, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { getSecurityRules } from "firebase-admin/security-rules";
-import { montarRanking, type Palpite } from "../src/modelo/bolao";
+import { temporada } from "../config/temporada";
+import { docBolao, montarRanking, type Palpite } from "../src/modelo/bolao";
+import { PREFIXO_PROVISORIO } from "./lib/tabela-espn";
 import { hash } from "../src/modelo/rng";
 import type { Jogo, Resultado } from "../src/modelo/tipos";
 
+const { ano } = temporada;
+const idsRodada = new Set(Array.from({ length: temporada.rodadas }, (_, k) => docBolao("rodada", ano, k + 1)));
 const RAIZ = join(import.meta.dirname, "..");
 // muda este número quando o formato do ranking mudar: força o recálculo
 const VERSAO_RANKING = 2;
@@ -29,11 +33,11 @@ async function main() {
   const app = initializeApp({ credential: cert(JSON.parse(conta)) });
   const db = getFirestore(app);
 
-  const resultados = ler<{ jogos: Resultado[] }>("data/resultados.json").jogos;
-  const restantes = ler<{ jogos: Jogo[] }>("data/jogos.json").jogos;
+  const resultados = ler<{ jogos: Resultado[] }>(`data/${temporada.ano}/resultados.json`).jogos;
+  const restantes = ler<{ jogos: Jogo[] }>(`data/${temporada.ano}/jogos.json`).jogos;
   const regras = readFileSync(join(RAIZ, "firestore.rules"), "utf8");
 
-  const estadoRef = db.doc("publico/estado");
+  const estadoRef = db.doc(`publico/${docBolao("estado", ano)}`);
   const estado = ((await estadoRef.get()).data() ?? {}) as { regras?: string; jogos?: string; resultados?: string; revelados?: string[] };
   const novo = { ...estado, revelados: [...(estado.revelados ?? [])] };
 
@@ -50,7 +54,8 @@ async function main() {
   }
 
   // 2) horário dos jogos (jogo encerrado: o horário em que foi jogado; adiado sem data: sem horário, palpite fechado)
-  const todos: Jogo[] = [...resultados, ...restantes];
+  // tabela provisória (ESPN) fica de fora: os ids mudam quando a oficial chega, e o palpite ficaria perdido
+  const todos: Jogo[] = [...resultados, ...restantes].filter((g) => !g.id.startsWith(PREFIXO_PROVISORIO));
   const hJogos = hash(JSON.stringify(todos.map((g) => [g.id, g.data, g.rodada])));
   if (estado.jogos !== hJogos) {
     for (let i = 0; i < todos.length; i += 400) {
@@ -77,7 +82,7 @@ async function main() {
       const p = d.data() as Palpite;
       return [p.uid, p.gm, p.gv];
     });
-    await db.doc(`publico/rodada-${g.rodada}`).set({ jogos: { [g.id]: lista } }, { merge: true });
+    await db.doc(`publico/${docBolao("rodada", ano, g.rodada)}`).set({ jogos: { [g.id]: lista } }, { merge: true });
     novo.revelados.push(g.id);
   }
   if (comecaram.length) console.log(`Bolão: palpites revelados em ${comecaram.length} jogo(s).`);
@@ -87,7 +92,7 @@ async function main() {
   if (comecaram.length || estado.resultados !== hRes) {
     const publico = await db.collection("publico").get();
     const palpites: Palpite[] = [];
-    for (const d of publico.docs.filter((x) => x.id.startsWith("rodada-"))) {
+    for (const d of publico.docs.filter((x) => idsRodada.has(x.id))) {
       const jogos = (d.data().jogos ?? {}) as Record<string, [string, number, number][]>;
       for (const [jogo, lista] of Object.entries(jogos)) for (const [uid, gm, gv] of lista) palpites.push({ uid, jogo, gm, gv });
     }
@@ -100,7 +105,7 @@ async function main() {
       for (const u of users) (usuarios[u.uid] ??= { nome: "Sem nome" }).desde = Date.parse(u.metadata.creationTime) || 0;
     }
     const linhas = montarRanking(palpites, resultados, usuarios);
-    await db.doc("publico/ranking").set({ atualizado: FieldValue.serverTimestamp(), linhas });
+    await db.doc(`publico/${docBolao("ranking", ano)}`).set({ atualizado: FieldValue.serverTimestamp(), linhas });
     novo.resultados = hRes;
     console.log(`Bolão: ranking com ${linhas.length} participante(s).`);
   }

@@ -3,11 +3,12 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { temporada } from "../config/temporada";
 import type { Copas } from "../src/modelo/copas";
 import type { Jogo, Meta } from "../src/modelo/tipos";
 import { ehDiaDeJogo } from "./lib/agenda";
 
-const dir = join(import.meta.dirname, "..", "data");
+const dir = join(import.meta.dirname, "..", "data", String(temporada.ano));
 const { jogos } = JSON.parse(readFileSync(join(dir, "jogos.json"), "utf8")) as { jogos: Jogo[] };
 const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) as Meta;
 // dias de jogo das copas também contam (o resultado mexe nas vagas)

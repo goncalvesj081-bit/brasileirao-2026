@@ -40,4 +40,8 @@ export function dataHora(iso: string): string {
   return `${fmtDiaMes.format(d)} às ${+h}h${m}`;
 }
 
+const fmtPorExtenso = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", day: "numeric", month: "long" });
+/** "2027-01-27" → "27 de janeiro" */
+export const diaMes = (dia: string) => fmtPorExtenso.format(new Date(dia));
+
 export const rodadaOrdinal = (r: number) => `${r}ª rodada`;

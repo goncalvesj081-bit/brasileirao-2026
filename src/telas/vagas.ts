@@ -1,4 +1,5 @@
 import { clube } from "../../config/clubes";
+import { temporada } from "../../config/temporada";
 import { copas, tabela } from "../dados";
 import { golsPelasForcas, sortearCopa, VAGAS, type Copa } from "../modelo/copas";
 import { forcas } from "../modelo/forcas";
@@ -25,7 +26,7 @@ function corte(contagem: Record<number, number>, n: number, tom: string): Html {
 /** Chance de título de cada time numa copa (sorteando o que falta, como na simulação). */
 function chancesCopa(copa: Copa): [string, number][] {
   if (copa.campeao) return [[copa.campeao, 1]];
-  const rand = criarRng(2026);
+  const rand = criarRng(temporada.ano);
   const gols = golsPelasForcas(forcas(tabela));
   const N = 20000;
   const conta = new Map<string, number>();
@@ -37,10 +38,12 @@ function chancesCopa(copa: Copa): [string, number][] {
 }
 
 function blocoCopa(copa: Copa, efeito: string): Html {
-  const chances = chancesCopa(copa);
+  const chances = chancesCopa(copa).slice(0, 8);
   const situacao = copa.campeao
     ? html`<p class="note">Campeão: <b>${copa.campeao}</b>${copa.vice ? `, vice: ${copa.vice}` : ""}.</p>`
-    : html`<ul class="confrontos">${copa.confrontos.map((c) => {
+    : copa.candidatos && !copa.confrontos.length
+      ? html`<p class="note">O mata-mata ainda não começou: as oitavas são sorteadas entre ${copa.candidatos.fora ? "os brasileiros que disputam a copa e times de fora, contados como médios" : "os 20 clubes da Série A"}.</p>`
+      : html`<ul class="confrontos">${copa.confrontos.map((c) => {
         const vant = c.saldoA > 0 ? `${c.a} leva ${c.saldoA} gol${c.saldoA > 1 ? "s" : ""} de vantagem` : c.saldoA < 0 ? `${c.b} leva ${-c.saldoA} gol${c.saldoA < -1 ? "s" : ""} de vantagem` : c.faltam.length === 2 ? "ainda sem jogos" : "empatado no agregado";
         return html`<li><span>${c.a} x ${c.b}</span><small>${vant}</small></li>`;
       })}</ul>`;
@@ -64,5 +67,5 @@ export function telaVagas(res: ResultadoSimulacao): Html {
       ${blocoCopa(copas.libertadores, "Campeão brasileiro ganha vaga na próxima Libertadores.")}
       ${blocoCopa(copas.sulAmericana, "Campeão brasileiro ganha vaga na Libertadores.")}
     </div>
-    <p class="note">Situação das copas em ${copas.atualizado}. O que falta delas é sorteado em cada simulação a partir do placar dos jogos já feitos. Times do Brasileirão entram com a força que têm no campeonato; times de fora contam como de força média.</p>`;
+    <p class="note">${copas.atualizado ? `Situação das copas em ${copas.atualizado}.` : ""} O que falta delas é sorteado em cada simulação a partir do placar dos jogos já feitos. Times do Brasileirão entram com a força que têm no campeonato; times de fora contam como de força média.</p>`;
 }

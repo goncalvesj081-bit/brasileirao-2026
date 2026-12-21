@@ -654,6 +654,7 @@ a.peso > i { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-size
 
 /* ---------- moldura: rodapé da barra lateral e ações do clube ---------- */
 .side-pe { margin: auto 0 0; padding: 0 10px; display: grid; gap: 6px; font-size: 13px; }
+.side-pe span { display: grid; gap: 6px; }
 .side-pe a { color: var(--muted); }
 .side-pe a:hover { color: var(--ink); }
 .ficha-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }

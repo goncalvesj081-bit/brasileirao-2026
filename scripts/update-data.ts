@@ -1,28 +1,32 @@
-// Busca resultados, jogos restantes e classificação na football-data.org, valida e grava em data/.
+// Busca resultados, jogos restantes e classificação na football-data.org, valida e grava em data/<ano>/.
 // Uso: FOOTBALL_DATA_KEY=... npm run update-data
 // Se a validação falhar, sai com erro e não grava nada.
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CLUBES } from "../config/clubes";
+import { CATALOGO, CLUBES } from "../config/clubes";
 import { temporada } from "../config/temporada";
 import { atualizarHistorico } from "../src/modelo/historico";
 import type { EntradaHistorico, Jogo, Meta, Pessoas, Resultado } from "../src/modelo/tipos";
 import { validarDados } from "../src/modelo/validar";
-import { api, type ApiArtilheiro, type ApiLinha, type ApiPartida, type ApiTime } from "./lib/api";
+import { api, ErroApi, type ApiArtilheiro, type ApiLinha, type ApiPartida, type ApiTime } from "./lib/api";
 import { atualizarArtilharia, criarTradutor, dataBR, normalizarPartidas, normalizarTabela } from "./lib/normalizar";
 import { buscarAssistencias, buscarTecnicos } from "./lib/pessoas-auto";
 import { buscarSerieB } from "./lib/serieb-espn";
+import { buscarTabelaEspn } from "./lib/tabela-espn";
 import { buscarCartoes } from "./lib/cartoes-espn";
 import { buscarPublico } from "./lib/publico-wiki";
 import { buscarPublicoClubes, type JogoPublico } from "./lib/publico-clubes";
-import { buscarTemporada, type JogoAntigo } from "./lib/retrospecto-espn";
+import { anosQueFaltam, buscarTemporada, type ArquivoRetrospecto } from "./lib/retrospecto-espn";
 import type { SerieB } from "../src/modelo/serieb";
 import { buscarCopas } from "./lib/copas-espn";
 import type { Copas } from "../src/modelo/copas";
 
-const DIR = join(import.meta.dirname, "..", "data");
-const arq = (n: string) => join(DIR, n);
+const RAIZ = join(import.meta.dirname, "..", "data");
+const DIR = join(RAIZ, String(temporada.ano));
+// o retrospecto é um arquivo só, usado por todas as temporadas
+const RETRO = "retrospecto.json";
+const arq = (n: string) => join(n === RETRO ? RAIZ : DIR, n);
 
 function ler<T>(nome: string, padrao: T): T {
   const p = arq(nome);
@@ -40,6 +44,25 @@ async function opcional<T>(o: string, f: () => Promise<T>): Promise<T | null> {
   }
 }
 
+/** Antes da estreia: grava a tabela de jogos da ESPN, se vier inteira e tiver mudado. */
+async function tabelaProvisoria(ano: number) {
+  const jogos = await opcional("tabela de jogos (ESPN)", () => buscarTabelaEspn(ano));
+  if (!jogos) return;
+  const erros = validarDados({ clubes: CLUBES.map((c) => c.nome), resultados: [], restantes: jogos });
+  if (erros.length) {
+    console.warn(`Aviso: tabela da ESPN incompleta, nada gravado (${erros[0]}).`);
+    return;
+  }
+  const novo = json({ temporada: ano, jogos } satisfies { temporada: number; jogos: Jogo[] });
+  if (existsSync(arq("jogos.json")) && readFileSync(arq("jogos.json"), "utf8") === novo) {
+    console.log("Nada mudou.");
+    return;
+  }
+  writeFileSync(arq("jogos.json"), novo);
+  writeFileSync(arq("meta.json"), json({ atualizado: new Date().toISOString(), aoVivo: false, fonte: "ESPN" } satisfies Meta));
+  console.log("Tabela provisória gravada.");
+}
+
 async function main() {
   // tira espaços e quebras de linha que às vezes vêm junto ao colar a chave
   const chave = process.env.FOOTBALL_DATA_KEY?.trim();
@@ -55,7 +78,21 @@ async function main() {
   const metaAtual = ler<Meta | null>("meta.json", null);
 
   console.log("Buscando partidas e classificação…");
-  const { matches } = await api<{ matches: ApiPartida[] }>(`/competitions/${C}/matches?season=${ano}`, chave);
+  const matches = await api<{ matches: ApiPartida[] }>(`/competitions/${C}/matches?season=${ano}`, chave)
+    .then((r) => r.matches)
+    .catch((e) => {
+      // 404: a API ainda não criou a temporada
+      if (e instanceof ErroApi && e.status === 404) return [];
+      throw e;
+    });
+  // antes da estreia, a tabela pode não ter saído na football-data.org: vale a provisória, da ESPN
+  const totalJogos = temporada.clubes * (temporada.clubes - 1);
+  const antesDaEstreia = Date.now() < Date.parse(`${temporada.inicio}T00:00:00-03:00`);
+  if (antesDaEstreia && matches.length < totalJogos) {
+    console.log(`A tabela de ${ano} ainda não saiu na football-data.org (${matches.length} de ${totalJogos} jogos). Usando a da ESPN.`);
+    await tabelaProvisoria(ano);
+    return;
+  }
   const { standings } = await api<{ standings: { type: string; table: ApiLinha[] }[] }>(`/competitions/${C}/standings?season=${ano}`, chave);
   const artilheiros = await opcional("artilharia", () =>
     // limite alto: todos os que marcaram, para a lista de cada clube ficar completa
@@ -65,7 +102,9 @@ async function main() {
   const times = await opcional("times", () => api<{ teams: ApiTime[] }>(`/competitions/${C}/teams?season=${ano}`, chave).then((r) => r.teams));
   // técnicos e trocas pela Wikipédia; assistências pela ESPN (a football-data só traz as de quem marcou)
   const tecnicos = await opcional("técnicos (Wikipédia)", () => buscarTecnicos(ano, pessoasAtual?.tecnicos.lista));
-  const assistencias = await opcional("assistências (ESPN)", buscarAssistencias);
+  // antes do primeiro jogo, a ESPN ainda mostra os líderes do ano passado
+  const comecou = matches.some((m) => m.status === "FINISHED");
+  const assistencias = comecou ? await opcional("assistências (ESPN)", () => buscarAssistencias(ano)) : null;
 
   const tradutor = criarTradutor();
   const { resultados, restantes, aoVivo } = normalizarPartidas(matches, tradutor.nome);
@@ -92,7 +131,7 @@ async function main() {
   const clubes = CLUBES.map((c) => c.nome);
   const jogosPorClube = new Map<string, number>();
   for (const r of resultados) for (const c of [r.mandante, r.visitante]) jogosPorClube.set(c, (jogosPorClube.get(c) ?? 0) + 1);
-  const atrasada = oficial.some((o) => o.j !== (jogosPorClube.get(o.clube) ?? 0));
+  const atrasada = oficial.length !== temporada.clubes || oficial.some((o) => o.j !== (jogosPorClube.get(o.clube) ?? 0));
   if (atrasada) console.warn("Aviso: a classificação da API ainda não tem todos os jogos encerrados; conferindo só 3V+E nela.");
 
   const erros = validarDados({
@@ -103,7 +142,7 @@ async function main() {
     resultadosAnteriores: anteriores,
   });
   for (const o of oficial) if (o.p !== 3 * o.v + o.e) erros.push(`Tabela oficial, ${o.clube}: ${o.p} pontos ≠ 3×${o.v} + ${o.e}.`);
-  if (oficial.length !== temporada.clubes) erros.push(`Classificação oficial com ${oficial.length} clubes.`);
+  if (comecou && oficial.length !== temporada.clubes) erros.push(`Classificação oficial com ${oficial.length} clubes.`);
 
   if (erros.length) {
     console.error(`\nDados NÃO gravados. ${erros.length} problema(s):`);
@@ -171,17 +210,20 @@ async function main() {
 
   // retrospecto: temporadas passadas (desde 2022) que ainda não estão no arquivo
   try {
-    const retro = ler<{ anos: number[]; jogos: JogoAntigo[] }>("retrospecto.json", { anos: [], jogos: [] });
-    const faltam = Array.from({ length: ano - 2022 }, (_, k) => 2022 + k).filter((a) => !retro.anos.includes(a));
+    const retro = ler<ArquivoRetrospecto>(RETRO, { anos: [], jogos: [] });
+    const catalogo = CATALOGO.map((c) => c.nome);
+    const faltam = anosQueFaltam(retro, ano, catalogo);
     for (const a of faltam) {
-      retro.jogos.push(...(await buscarTemporada(a)));
-      retro.anos.push(a);
+      const doAno = await buscarTemporada(a);
+      retro.jogos = [...retro.jogos.filter((g) => g[0] !== a), ...doAno];
+      if (!retro.anos.includes(a)) retro.anos.push(a);
       console.log(`Retrospecto: temporada ${a} baixada.`);
     }
     if (faltam.length) {
+      retro.clubes = catalogo;
       retro.anos.sort();
       retro.jogos.sort((x, y) => x[1].localeCompare(y[1]));
-      novos["retrospecto.json"] = JSON.stringify(retro) + "\n";
+      novos[RETRO] = JSON.stringify(retro) + "\n";
     }
   } catch (e) {
     console.warn(`Aviso: retrospecto não atualizado (${(e as Error).message}).`);
@@ -189,8 +231,8 @@ async function main() {
 
   // copas (ESPN, sem chave): se falhar, mantém o arquivo anterior; a data só muda quando o conteúdo muda
   try {
-    const copas = await buscarCopas(ano);
     const anterior = ler<Copas | null>("copas.json", null);
+    const copas = await buscarCopas(ano, anterior);
     const semData = (c: Copas | null) => (c ? JSON.stringify({ ...c, atualizado: "" }) : "");
     if (semData(copas) !== semData(anterior)) {
       novos["copas.json"] = json(copas);
