@@ -1,8 +1,9 @@
 // Série B: tabela, chances (título, acesso direto, mata-mata, queda) e jogos, com os dados da ESPN.
 // A simulação é calculada só quando alguém abre a seção.
 
-import serieBJson from "../../data/serieb.json";
+import serieBJson from "@dados/serieb.json";
 import { slugTexto } from "../../config/clubes";
+import { temporada } from "../../config/temporada";
 import { classificacao, jogosDoClube } from "../modelo/classificacao";
 import { forcas, golsEsperados } from "../modelo/forcas";
 import { probResultado } from "../modelo/poisson";
@@ -12,7 +13,7 @@ import type { Jogo, Resultado } from "../modelo/tipos";
 import { link, SECOES } from "../router";
 import { celProb, gravarPref, lerPref, seletor, vazio } from "../ui/componentes";
 import { curvasPorRodada, posicaoPorRodada } from "../ui/graficos";
-import { dataHora, dataJogo, dec, pct, saldo } from "../ui/formato";
+import { dataHora, dataJogo, dec, diaMes, pct, saldo } from "../ui/formato";
 import { html, type Html } from "../ui/html";
 
 export const serieB = serieBJson as unknown as SerieB;
@@ -218,7 +219,7 @@ function telaClubeB(clube: string): Html {
         </section>
       </div>
       <div class="coluna">${graficos}
-        <section class="tsec"><h3>Resultados em ${new Date().getFullYear()}</h3>
+        <section class="tsec"><h3>Resultados em ${temporada.ano}</h3>
           <div class="box sem-linha"><table class="tab"><tbody>${feitos.map(
             (g) => html`<tr><td class="l dim">${g.data ? dataJogo(g.data).split(",")[0] : ""}</td><td class="l team"><a href="${linkB(g.adversario)}"><span class="dim casa">${g.casa ? "x" : "@"}</span>${escB(g.adversario, 18)}<span>${g.adversario}</span></a></td><td class="big">${g.pro}-${g.contra}</td><td><span class="form"><i class="${g.res}">${g.res}</i></span></td></tr>`,
           )}</tbody></table></div>
@@ -301,7 +302,7 @@ export function limparSerieB() {
 
 export function telaSerieB(vista: string, extra = ""): Html {
   const vistas = SECOES.find((x) => x.id === "serie-b")!.vistas;
-  if (!serieB.clubes.length) return html`${seletor(vistas, vista, (k) => link("serie-b", k), "Série B")}${vazio("Os dados da Série B chegam na próxima atualização automática.")}`;
+  if (!serieB.clubes.length) return html`${seletor(vistas, vista, (k) => link("serie-b", k), "Série B")}${vazio(`A Série B de ${temporada.ano} começa em ${diaMes(temporada.inicioSerieB)}. A tabela aparece aqui quando os jogos forem publicados.`)}`;
   if (vista === "clube") {
     const c = clubePorSlugB(extra);
     return html`${seletor(vistas, "", (k) => link("serie-b", k), "Série B")}${c ? html`<h2 class="titulo-b">${escB(c, 30)} ${c}</h2>${telaClubeB(c)}` : vazio("Clube não encontrado na Série B.")}`;

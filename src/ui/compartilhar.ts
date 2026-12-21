@@ -1,5 +1,6 @@
 // Gera uma imagem com as chances do clube e abre o compartilhamento do celular (ou baixa a imagem).
 
+import { temporada } from "../../config/temporada";
 import { cores, escudoFixo, slug } from "../../config/clubes";
 import { escudos, linhaDe, meta, nomesClubes, posicao, restantes, resultados, tabela } from "../dados";
 import { classificacao } from "../modelo/classificacao";
@@ -105,7 +106,7 @@ export async function gerarImagem(clube: string): Promise<Blob | null> {
   g.fillStyle = COR.apagado;
   g.font = `500 32px ${FONTE}`;
   const quando = new Date(meta.atualizado).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
-  g.fillText(`Chances no fim do Brasileirão 2026, com dados até ${quando}.`, 90, H - 110);
+  g.fillText(`Chances no fim do Brasileirão ${temporada.ano}, com dados até ${quando}.`, 90, H - 110);
   g.fillStyle = COR.tinta;
   g.font = `800 34px ${FONTE}`;
   g.fillText(location.host + location.pathname.replace(/\/$/, ""), 90, H - 60);
@@ -143,7 +144,7 @@ export async function gerarImagemRodada(r: number): Promise<Blob | null> {
   g.fillText(`${r}ª rodada`, 70, 150);
   g.fillStyle = COR.apagado;
   g.font = `600 34px ${FONTE}`;
-  g.fillText(`Brasileirão 2026${vivos.length ? " · com jogos em andamento" : ""}`, 70, 205);
+  g.fillText(`Brasileirão ${temporada.ano}${vivos.length ? " · com jogos em andamento" : ""}`, 70, 205);
 
   const linhaH = Math.min(72, 700 / jogos.length);
   let y = 270;
@@ -216,7 +217,7 @@ export async function compartilharRodada(r: number, botao: HTMLButtonElement) {
   botao.textContent = "Gerando imagem…";
   try {
     const blob = await gerarImagemRodada(r);
-    if (blob) await enviar(blob, `rodada-${r}-brasileirao-2026.png`, `${r}ª rodada do Brasileirão 2026`);
+    if (blob) await enviar(blob, `rodada-${r}-brasileirao-${temporada.ano}.png`, `${r}ª rodada do Brasileirão ${temporada.ano}`);
   } finally {
     botao.disabled = false;
     botao.textContent = original;
@@ -230,11 +231,11 @@ export async function compartilhar(clube: string, botao: HTMLButtonElement) {
   try {
     const blob = await gerarImagem(clube);
     if (!blob) return;
-    const nome = `${clube.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-")}-brasileirao-2026.png`;
+    const nome = `${clube.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-")}-brasileirao-${temporada.ano}.png`;
     const arquivo = new File([blob], nome, { type: "image/png" });
     const url = location.href;
     if (navigator.canShare?.({ files: [arquivo] })) {
-      await navigator.share({ files: [arquivo], title: `${clube} no Brasileirão 2026`, text: url }).catch(() => {});
+      await navigator.share({ files: [arquivo], title: `${clube} no Brasileirão ${temporada.ano}`, text: url }).catch(() => {});
     } else {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);

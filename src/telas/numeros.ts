@@ -1,4 +1,5 @@
 import { cartoes, nomesClubes, pessoas, publico, publicoEmCasa, resultados, tabela } from "../dados";
+import { temporada } from "../../config/temporada";
 import { jogosDoClube, sequencia, type Res } from "../modelo/classificacao";
 import { atrLinha, celClube, celProb, classeFaixa, escudo, forma, linkClube } from "../ui/componentes";
 import { dec } from "../ui/formato";
@@ -128,7 +129,7 @@ function tecnicos(): Html {
         return html`<tr ${atrLinha(t.clube, classeFaixa(p))}><td class="pos">${p + 1}</td>${celClube(t.clube)}<td class="l"><span class="quem-tec">${fotoTecnico(c, 28)}${c[0]}</span></td><td class="l dim w">${c[1]}</td><td class="dim">${nTrocas(t.clube) || "–"}</td></tr>`;
       })}</tbody>
     </table></div>${dataDoDado(pessoas.tecnicos)}
-    <h2>${trocas.length} trocas em 2026</h2>
+    <h2>${trocas.length} trocas em ${temporada.ano}</h2>
     <ul class="trocas">${trocas.map(
       (t) => html`<li><time>${t[3]}</time><a href="${linkClube(t[0])}">${escudo(t[0], 18)}<b>${t[0]}</b></a><span>Saiu ${t[1]}${t[2] ? html` <small>(${t[2]})</small>` : ""}, entrou <b>${t[4]}</b></span></li>`,
     )}</ul>

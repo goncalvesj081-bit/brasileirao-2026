@@ -1,5 +1,5 @@
-// Jogos de temporadas passadas da Série A (ESPN, sem chave) entre os clubes da Série A atual,
-// para o retrospecto de cada confronto. Temporada passada não muda: só baixa os anos que faltam.
+// Jogos de temporadas passadas da Série A (ESPN, sem chave) entre os clubes do catálogo (config/clubes.ts),
+// para o retrospecto de cada confronto. Temporada passada não muda: só baixa de novo quando entra clube no catálogo.
 
 import { clubePorNomeApi } from "../../config/clubes";
 
@@ -25,14 +25,26 @@ export function lerTemporada(ano: number, eventos: EventoAntigo[]): JogoAntigo[]
     const cs = e.competitions?.[0]?.competitors ?? [];
     const h = cs.find((c) => c.homeAway === "home"),
       a = cs.find((c) => c.homeAway === "away");
-    // "América Mineiro" não é o Atlético-MG (que é reconhecido pela palavra "mineiro")
-    const nome = (n?: string) => (n && !/am[eé]rica/i.test(n) ? clubePorNomeApi(n)?.nome : undefined);
+    const nome = (n?: string) => clubePorNomeApi(n)?.nome;
     const m = nome(h?.team.displayName),
       v = nome(a?.team.displayName);
     if (!m || !v) continue;
     out.push([ano, e.date, m, v, Number(h!.score ?? 0), Number(a!.score ?? 0)]);
   }
   return out.sort((x, y) => x[1].localeCompare(y[1]));
+}
+
+export interface ArquivoRetrospecto {
+  /** clubes procurados quando os anos foram baixados */
+  clubes?: string[];
+  anos: number[];
+  jogos: JogoAntigo[];
+}
+
+/** Anos que faltam baixar: os que não estão no arquivo ou, se entrou clube novo no catálogo, todos. */
+export function anosQueFaltam(retro: ArquivoRetrospecto, ano: number, clubes: string[]): number[] {
+  const novo = clubes.some((c) => !retro.clubes?.includes(c));
+  return Array.from({ length: ano - 2022 }, (_, k) => 2022 + k).filter((a) => novo || !retro.anos.includes(a));
 }
 
 export async function buscarTemporada(ano: number): Promise<JogoAntigo[]> {

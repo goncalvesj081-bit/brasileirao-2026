@@ -1,21 +1,23 @@
 // Dados do campeonato e tudo que se calcula direto deles (sem simulação).
 
-import resultadosJson from "../data/resultados.json";
-import jogosJson from "../data/jogos.json";
-import historicoJson from "../data/historico.json";
-import pessoasJson from "../data/pessoas.json";
-import metaJson from "../data/meta.json";
-import escudosJson from "../data/escudos.json";
-import copasJson from "../data/copas.json";
-import cartoesJson from "../data/cartoes.json";
-import publicoJson from "../data/publico.json";
+import resultadosJson from "@dados/resultados.json";
+import jogosJson from "@dados/jogos.json";
+import historicoJson from "@dados/historico.json";
+import pessoasJson from "@dados/pessoas.json";
+import metaJson from "@dados/meta.json";
+import escudosJson from "@dados/escudos.json";
+import copasJson from "@dados/copas.json";
+import cartoesJson from "@dados/cartoes.json";
+import publicoJson from "@dados/publico.json";
 import retrospectoJson from "../data/retrospecto.json";
-import publicoClubesJson from "../data/publico-clubes.json";
+import publicoClubesJson from "@dados/publico-clubes.json";
 import { CLUBES } from "../config/clubes";
+import { temporada } from "../config/temporada";
 import { classificacao } from "./modelo/classificacao";
 import type { Copas } from "./modelo/copas";
 import { chaveDosResultados } from "./modelo/historico";
 import { ehAdiado, inicioDasRodadas } from "./modelo/rodadas";
+import { diaMes } from "./ui/formato";
 import type { EntradaHistorico, Jogo, Lance, Linha, Meta, Pessoas, Resultado } from "./modelo/tipos";
 
 export const resultados = resultadosJson.jogos as Resultado[];
@@ -37,6 +39,9 @@ export const nomesClubes = CLUBES.map((c) => c.nome);
 export const tabela: Linha[] = classificacao(nomesClubes, resultados);
 export const posicao = (clube: string) => tabela.findIndex((t) => t.clube === clube);
 export const linhaDe = (clube: string) => tabela.find((t) => t.clube === clube)!;
+
+/** A tabela de jogos da temporada ainda não saiu. */
+export const semTabela = !resultados.length && !restantes.length;
 
 /** Semente da simulação real: com os mesmos resultados, os mesmos números. */
 export const sementeReal = parseInt(chaveDosResultados(resultados).split("-").pop()!, 16);
@@ -69,6 +74,7 @@ export function rotuloRodada(r: number): string {
 
 /** Linha de situação: "31ª rodada: faltam 5 jogos" ou "Próxima: 32ª rodada". */
 export function situacao(): string {
+  if (!resultados.length) return `Começa em ${diaMes(temporada.inicio)}`;
   if (proximaRodada == null) return restantes.length ? "Só faltam jogos adiados" : "Campeonato encerrado";
   const faltam = restantes.filter((g) => g.rodada === proximaRodada && !adiado(g)).length;
   const jogados = resultados.filter((r) => r.rodada === proximaRodada).length;

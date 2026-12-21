@@ -1,13 +1,56 @@
-// Tudo que muda de um ano para outro fica aqui.
+// Tudo que muda de um ano para outro fica aqui. Passo a passo da virada: README, "Virar a temporada".
+
+/** Temporada que o site mostra na página principal e que a atualização automática preenche. */
+export const ANO_ATUAL: number = 2027;
+/** Temporadas encerradas: ficam no site em /<ano>/, com os dados de data/<ano>/. */
+export const ARQUIVADAS: number[] = [2026];
+
+// Os scripts, os testes e a publicação escolhem outra temporada com a variável TEMPORADA (ex.: TEMPORADA=2026).
+// No site, o Vite grava o valor em __TEMPORADA__ na hora de gerar cada versão.
+declare const __TEMPORADA__: string;
+const pedida = typeof __TEMPORADA__ !== "undefined" ? __TEMPORADA__ : typeof process !== "undefined" ? process.env.TEMPORADA : "";
+const ano = pedida ? Number(pedida) : ANO_ATUAL;
+if (![ANO_ATUAL, ...ARQUIVADAS].includes(ano)) throw new Error(`Temporada desconhecida: ${pedida}.`);
+
+export interface DatasTemporada {
+  /** primeiro e último dia do campeonato (AAAA-MM-DD) */
+  inicio: string;
+  fim: string;
+  /** início da Série B */
+  inicioSerieB: string;
+  /** parada no meio do campeonato */
+  pausa?: { de: string; ate: string; motivo: string };
+  /**
+   * Quem disputa cada copa, para sortear campeão e vice enquanto o mata-mata não aparece na ESPN.
+   * Das oitavas (16 times) participam estes clubes e mais `fora` de fora da Série A, que contam como médios.
+   * Copa do Brasil sem lista: os 20 da Série A.
+   */
+  copas?: { libertadores: { clubes: string[]; fora: number }; sulAmericana: { clubes: string[]; fora: number } };
+}
+
+const DATAS: Record<number, DatasTemporada> = {
+  2026: { inicio: "2026-01-28", fim: "2026-12-02", inicioSerieB: "2026-03-21" },
+  2027: {
+    inicio: "2027-01-27",
+    fim: "2027-12-01",
+    inicioSerieB: "2027-03-20",
+    pausa: { de: "2027-06-24", ate: "2027-07-25", motivo: "Copa do Mundo Feminina" },
+    copas: {
+      libertadores: { clubes: ["Palmeiras", "Flamengo", "Cruzeiro", "Fluminense", "Bahia", "Athletico-PR", "Santos", "Grêmio"], fora: 8 },
+      sulAmericana: { clubes: ["Bragantino", "Vasco", "Atlético-MG", "São Paulo", "Corinthians", "Coritiba"], fora: 10 },
+    },
+  },
+};
 
 export const temporada = {
-  ano: 2026,
+  ano,
+  ...DATAS[ano],
   competicao: "BSA",
   clubes: 20,
   rodadas: 38,
   turnoAte: 19,
 
-  // Regra básica de 2026, pela tabela (1 = líder). As vagas da Copa do Brasil e dos campeões
+  // Regra básica (a mesma em 2026 e 2027), pela tabela (1 = líder). As vagas da Copa do Brasil e dos campeões
   // continentais que sobram descem na tabela; isso é calculado em src/modelo/copas.ts.
   faixas: {
     libertadores: [1, 4], // fase de grupos

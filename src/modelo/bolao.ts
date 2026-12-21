@@ -1,5 +1,12 @@
 // Bolão: pontos de cada palpite e ranking. Usado pelo site e pelo script que fecha as rodadas.
 
+/**
+ * Documento do bolão em publico/, um por temporada. 2026 foi gravado sem o ano no nome e fica como está,
+ * para o ranking final não ser sobrescrito.
+ */
+export const docBolao = (nome: "estado" | "ranking" | "rodada", ano: number, rodada?: number) =>
+  `${nome}${ano === 2026 ? "" : `-${ano}`}${rodada == null ? "" : `-${rodada}`}`;
+
 export const PONTOS = { exato: 10, saldo: 7, resultado: 5 } as const;
 
 export interface Palpite {

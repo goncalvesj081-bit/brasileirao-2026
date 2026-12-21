@@ -4,7 +4,8 @@ import type { ResultadoSimulacao } from "./modelo/simular";
 import type { Placar } from "./modelo/tipos";
 import { Cancelado, Simulador } from "./worker/simulador";
 
-const CHAVE = "brasileirao26-placares";
+// uma chave por temporada: os confrontos se repetem de um ano para o outro
+const CHAVE = temporada.ano === 2026 ? "brasileirao26-placares" : `brasileirao-${temporada.ano}-placares`;
 const N = temporada.modelo.simulacoes;
 
 function lerPlacares(): Record<string, Placar> {

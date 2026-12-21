@@ -2,7 +2,7 @@
 // Página: rede primeiro (para pegar dados novos), cache se estiver offline.
 // Arquivos com hash no nome (JS/CSS), fontes e escudos: cache primeiro, porque não mudam.
 
-const CACHE = "brasileirao26-v3";
+const CACHE = "brasileirao26-v4";
 const PREFS = "brasileirao26-prefs";
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -19,6 +19,9 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+
+  // temporadas encerradas (/2026/) não passam por aqui: a cópia para uso sem internet é só a da página principal
+  if (/^\d{4}(\/|$)/.test(url.pathname.slice(new URL(self.registration.scope).pathname.length)) && url.origin === location.origin) return;
 
   if (req.mode === "navigate") {
     e.respondWith(
@@ -70,7 +73,7 @@ async function conferirNovidades() {
   if (atualizado === visto) return;
   await gravarPref("/meta-visto", atualizado);
   const fav = await lerPref("/favorito");
-  await self.registration.showNotification("Brasileirão 2026: resultados novos", {
+  await self.registration.showNotification("Brasileirão: resultados novos", {
     body: fav ? `Veja como ficaram as chances do ${fav}.` : "Veja como ficaram as chances.",
     icon: "icone-192.png",
     badge: "icone-192.png",

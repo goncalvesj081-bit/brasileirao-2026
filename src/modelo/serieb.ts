@@ -1,4 +1,4 @@
-// Série B 2026: 1º e 2º sobem direto; 3º x 6º e 4º x 5º jogam o mata-mata de acesso (ida e volta,
+// Série B (regra de 2026 e 2027): 1º e 2º sobem direto; 3º x 6º e 4º x 5º jogam o mata-mata de acesso (ida e volta,
 // o mais bem colocado decide em casa e passa no empate do agregado); do 17º ao 20º caem.
 
 import { classificacao } from "./classificacao";

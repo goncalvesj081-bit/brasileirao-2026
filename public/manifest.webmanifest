@@ -1,7 +1,7 @@
 {
-  "name": "Brasileirão 2026",
+  "name": "Brasileirão",
   "short_name": "Brasileirão",
-  "description": "Tabela, chances e simulador do Brasileirão Série A 2026.",
+  "description": "Tabela, chances e simulador do Brasileirão Série A.",
   "lang": "pt-BR",
   "start_url": "./#/tabela/geral",
   "scope": "./",

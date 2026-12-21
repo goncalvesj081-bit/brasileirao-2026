@@ -48,7 +48,10 @@ jobs:
 
       - name: Testes do modelo
         if: steps.agenda.outputs.rodar == 'true'
-        run: npm test
+        run: |
+          npm test
+          # as temporadas encerradas continuam no site: o mesmo código tem que servir para elas
+          TEMPORADA=2026 npm test
 
       - name: Buscar e validar dados
         if: steps.agenda.outputs.rodar == 'true' && github.event_name != 'push'
@@ -99,7 +102,7 @@ jobs:
       - run: npm run build
       - run: npm run escudos
       # para os avisos do app conferirem se há dados novos
-      - run: cp data/meta.json dist/meta.json
+      - run: cp "data/$(npx tsx -e 'import { ANO_ATUAL } from "./config/temporada"; console.log(ANO_ATUAL)')/meta.json" dist/meta.json
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

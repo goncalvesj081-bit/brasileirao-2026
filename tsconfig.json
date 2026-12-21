@@ -13,7 +13,9 @@
     "allowImportingTsExtensions": false,
     "skipLibCheck": true,
     "types": ["vite/client", "node"],
-    "noEmit": true
+    "noEmit": true,
+    // só para os tipos; quem escolhe a temporada é o vite.config.ts
+    "paths": { "@dados/*": ["./data/2026/*"] }
   },
   "include": ["src", "scripts", "config", "tests", "vite.config.ts"]
 }
